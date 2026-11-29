@@ -12,7 +12,6 @@ export const useProduct = () => {
     }
 
     async function handleGetSellerPoduct(){
-        
         const data = await getSellerProduct()
         dispatch(setSellerProducts(data.products))
         return data.products
