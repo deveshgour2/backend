@@ -1,8 +1,9 @@
 import { Router } from 'express';
 import { validateRegisterUser, validateLoginUser } from '../validators/auth.validator.js';
-import { googleAuthCallback, loginUser, registerUser } from '../controllers/auth.controller.js';
+import { getMe, googleAuthCallback, loginUser, registerUser } from '../controllers/auth.controller.js';
 import passport from 'passport';
 import { config } from '../config/config.js';
+import { authenticateUser } from '../middlewares/auth.middleware.js';
 
 const router = Router()
 
@@ -22,6 +23,8 @@ router.get("/google/callback",
     }),
     googleAuthCallback
 )
+
+router.get("/me", authenticateUser,getMe)
 
 
 export default router;
