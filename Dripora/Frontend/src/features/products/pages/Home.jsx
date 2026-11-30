@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 import { useProduct } from "../hooks/useProduct";
+import { useNavigate } from "react-router";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -26,6 +27,9 @@ const formatPrice = (price) => {
 };
 
 const Home = () => {
+
+  const navigate = useNavigate()
+
   const products = useSelector((state) => state.product.products);
   const user = useSelector((state) => state.auth.user);
   const { handleGetAllProducts } = useProduct();
@@ -265,7 +269,7 @@ const Home = () => {
               return (
                 <article
                   key={product._id}
-                  onClick={() => openPreview(product)}
+                  onClick={() => navigate(`/product/${product._id}`)}
                   className="group cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#121215] transition-all duration-300 hover:border-zinc-600"
                 >
                   {/* 3:4 Portrait Cover Image */}
