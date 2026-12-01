@@ -6,6 +6,7 @@ import Dashboard from "../features/products/pages/Dashboard";
 import Protected from "../features/auth/components/Protected";
 import Home from "../features/products/pages/Home";
 import ProductDetail from "../features/products/pages/ProductDetail";
+import SellerPRoductDetail from "../features/products/pages/SellerPRoductDetail";
 
 export const routes = createBrowserRouter([
     {
@@ -39,6 +40,12 @@ export const routes = createBrowserRouter([
                 element:<Protected
                 role="seller">
                     <Dashboard/>
+                </Protected>
+            },
+            {
+                path:"/seller/product/:productId",
+                element:<Protected role="seller">
+                    <SellerPRoductDetail/>
                 </Protected>
             }
         ]

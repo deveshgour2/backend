@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useProduct } from "../hooks/useProduct";
 
@@ -30,6 +30,7 @@ const ProductDetail = () => {
   const { handleGetProductById } = useProduct();
 
   const [product, setProduct] = useState(null);
+  const [selectedAttributes, setSelectedAttributes] = useState({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -43,6 +44,7 @@ const ProductDetail = () => {
         const data = await handleGetProductById(productId);
         if (!ignore) {
           setProduct(data);
+          setSelectedAttributes(data?.variants?.[0]?.attributes || {});
           setActiveIndex(0);
         }
       } catch (err) {
@@ -64,7 +66,64 @@ const ProductDetail = () => {
     };
   }, [productId]);
 
-  const images = product?.images || [];
+  const variants = product?.variants || [];
+
+  // Collect all unique attribute keys & their possible values across variants
+  const attributeGroups = useMemo(() => {
+    const groups = {};
+    variants.forEach((variant) => {
+      Object.entries(variant.attributes || {}).forEach(([key, val]) => {
+        if (!groups[key]) groups[key] = new Set();
+        groups[key].add(val);
+      });
+    });
+    return Object.entries(groups).map(([key, valuesSet]) => ({
+      key,
+      values: Array.from(valuesSet),
+    }));
+  }, [variants]);
+
+  // Match the variant corresponding to selectedAttributes
+  const selectedVariant = useMemo(() => {
+    if (!variants.length) return null;
+    return (
+      variants.find((variant) => {
+        const attrs = variant.attributes || {};
+        return Object.entries(attrs).every(
+          ([k, v]) => selectedAttributes[k] === v
+        );
+      }) || variants[0]
+    );
+  }, [variants, selectedAttributes]);
+
+  const handleSelectAttribute = (key, value) => {
+    const nextAttrs = { ...selectedAttributes, [key]: value };
+    const exactMatch = variants.find((variant) => {
+      const attrs = variant.attributes || {};
+      return Object.entries(attrs).every(([k, v]) => nextAttrs[k] === v);
+    });
+
+    if (exactMatch) {
+      setSelectedAttributes(nextAttrs);
+    } else {
+      // Fall back to the first variant that has this attribute value
+      const partialMatch = variants.find(
+        (variant) => variant.attributes?.[key] === value
+      );
+      setSelectedAttributes(partialMatch?.attributes || nextAttrs);
+    }
+    setActiveIndex(0);
+  };
+
+  // Use variant values if available, otherwise fall back to main product values
+  const images =
+    selectedVariant?.image?.length > 0
+      ? selectedVariant.image
+      : product?.images || [];
+  const activePrice =
+    selectedVariant?.price?.amount != null
+      ? selectedVariant.price
+      : product?.price;
   const hasMultipleImages = images.length > 1;
 
   const handlePrevImage = () => {
@@ -254,8 +313,55 @@ const ProductDetail = () => {
                 className="mt-4 text-2xl font-semibold tracking-wide"
                 style={{ color: "#F5C518" }}
               >
-                {formatPrice(product.price)}
+                {formatPrice(activePrice)}
               </p>
+
+              {selectedVariant && (
+                <p className="mt-2 text-xs font-medium tracking-wider uppercase">
+                  {selectedVariant.stock > 0 ? (
+                    <span className="text-emerald-400">
+                      In Stock ({selectedVariant.stock} available)
+                    </span>
+                  ) : (
+                    <span className="text-red-400">Out of Stock</span>
+                  )}
+                </p>
+              )}
+
+              {/* Variant Attribute Selectors */}
+              {attributeGroups.length > 0 && (
+                <div className="mt-7 space-y-5">
+                  {attributeGroups.map(({ key, values }) => (
+                    <div key={key}>
+                      <p className="mb-2.5 text-xs font-medium uppercase tracking-widest text-zinc-400">
+                        {key}:{" "}
+                        <span className="text-white">
+                          {selectedAttributes[key]}
+                        </span>
+                      </p>
+                      <div className="flex flex-wrap gap-2.5">
+                        {values.map((val) => {
+                          const isSelected = selectedAttributes[key] === val;
+                          return (
+                            <button
+                              key={val}
+                              type="button"
+                              onClick={() => handleSelectAttribute(key, val)}
+                              className={`min-w-[44px] rounded-xl border px-4 py-2 text-xs font-semibold tracking-wider transition-all ${
+                                isSelected
+                                  ? "border-[#F5C518] bg-[#F5C518] text-black"
+                                  : "border-zinc-800 bg-[#121215] text-zinc-300 hover:border-zinc-600 hover:text-white"
+                              }`}
+                            >
+                              {val}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="my-7 h-px bg-zinc-800/90" />
 

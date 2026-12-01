@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useProduct } from "../hooks/useProduct";
 
 const CURRENCY_LOCALES = {
@@ -39,6 +39,9 @@ const formatDate = (iso) => {
 };
 
 const Dashboard = () => {
+
+  const navigate = useNavigate()
+
   const { handleGetSellerPoduct } = useProduct();
   const sellerProducts = useSelector((state) => state.product.sellerProducts);
 
@@ -234,7 +237,7 @@ const Dashboard = () => {
               return (
                 <article
                   key={product._id}
-                  onClick={() => openPreview(product)}
+                  onClick={() => navigate(`/seller/product/${product._id}`)}
                   className="group cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#121215] transition-all duration-300 hover:border-zinc-600"
                 >
                   {/* 3:4 Portrait Cover Image */}
