@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useProduct } from "../hooks/useProduct";
+import { useCart } from "../../cart/hook/useCart";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -28,6 +29,7 @@ const ProductDetail = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
   const { handleGetProductById } = useProduct();
+  const {handleAddItem} = useCart();
 
   const [product, setProduct] = useState(null);
   const [selectedAttributes, setSelectedAttributes] = useState({});
@@ -377,6 +379,12 @@ const ProductDetail = () => {
               {/* Action Buttons (No functionality for now) */}
               <div className="mt-10 flex flex-col gap-3.5 sm:flex-row">
                 <button
+                onClick={()=>{
+                  handleAddItem({
+                    productId:product._id,
+                    variantId:selectedVariant._id,
+                  })
+                }}
                   type="button"
                   className="flex-1 rounded-xl border border-zinc-700 bg-[#121215] px-6 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all hover:border-[#F5C518] hover:text-[#F5C518] active:scale-[0.98]"
                 >

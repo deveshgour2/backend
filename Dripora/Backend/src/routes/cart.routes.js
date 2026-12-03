@@ -1,7 +1,7 @@
 import express from "express";
-import { authenticateSeller, authenticateUser } from "../middlewares/auth.middleware.js";
+import {  authenticateUser } from "../middlewares/auth.middleware.js";
 import { validateAddToCart } from "../validators/cart.validator.js";
-import { addToCart } from "../controllers/cart.controller.js";
+import { addToCart, getCart } from "../controllers/cart.controller.js";
 
 const router = express.Router();
 
@@ -14,5 +14,12 @@ const router = express.Router();
  * @arguments quantity: Quantity of the item to add to the cart (optional, default is 1)
  */
 router.post("/add/:productId/:variantId", authenticateUser,validateAddToCart, addToCart)
+
+/**
+ * @route GET /api/cart
+ * @desc Get the user's cart
+ * @access Private (User only)
+ */
+router.get("/get", authenticateUser, getCart)
 
 export default router;
