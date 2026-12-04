@@ -20,6 +20,6 @@ router.post("/add/:productId/:variantId", authenticateUser,validateAddToCart, ad
  * @desc Get the user's cart
  * @access Private (User only)
  */
-router.get("/get", authenticateUser, getCart)
+router.get("/", authenticateUser, getCart)
 
 export default router;

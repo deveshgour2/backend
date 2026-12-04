@@ -7,6 +7,7 @@ import Protected from "../features/auth/components/Protected";
 import Home from "../features/products/pages/Home";
 import ProductDetail from "../features/products/pages/ProductDetail";
 import SellerPRoductDetail from "../features/products/pages/SellerPRoductDetail";
+import Cart from "../features/cart/pages/Cart";
 
 export const routes = createBrowserRouter([
     {
@@ -24,6 +25,10 @@ export const routes = createBrowserRouter([
     {
         path:"/product/:productId",
         element:<ProductDetail/>
+    },
+    {
+        path:"/cart",
+        element:<Protected><Cart/></Protected>
     },
     {
         path:"/seller",
