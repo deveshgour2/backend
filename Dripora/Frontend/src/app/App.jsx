@@ -4,6 +4,7 @@ import { routes } from './app.routes'
 import { useSelector } from 'react-redux'
 import { useAuth } from '../features/auth/hook/useAuth'
 import { useEffect } from 'react'
+import Toaster from '../components/Toaster'
 
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
 
   return <>
     <RouterProvider router={routes}/>
+    <Toaster/>
   </>
 }
 

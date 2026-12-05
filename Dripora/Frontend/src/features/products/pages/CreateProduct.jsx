@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useProduct } from "../hooks/useProduct";
+import { toast } from "../../../components/Toaster";
 
 const MAX_IMAGES = 7;
 
@@ -123,12 +124,14 @@ const CreateProduct = () => {
       });
 
       await handleCreateProduct(formData);
+      toast.success("Product published to Dripora.");
       navigate("/");
     } catch (err) {
-      setError(
+      const msg =
         err?.response?.data?.message ||
-          "Could not publish product. Please try again."
-      );
+        "Could not publish product. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setIsSubmitting(false);
     }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../hook/useAuth";
 import { useNavigate } from "react-router";
 import ContinueWithGoogle from "../components/ContinueWithGoogle";
+import { toast } from "../../../components/Toaster";
 
 const Register = () => {
 
@@ -24,14 +25,19 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleRegister({
-        fullName:form.fullName,
+    try {
+      await handleRegister({
+        fullName: form.fullName,
         email: form.email,
-        contact:form.contactNumber,
+        contact: form.contactNumber,
         password: form.password,
-        isSeller: form.isSeller
-    })
-    navigate("/")
+        isSeller: form.isSeller,
+      });
+      toast.success("Account created! Welcome to Dripora.");
+      navigate("/");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Registration failed.");
+    }
   };
 
   return (

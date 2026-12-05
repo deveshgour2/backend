@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 import { useCart } from "../hook/useCart";
 import { setItems } from "../state/cart.slice";
+import { toast } from "../../../components/Toaster";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -68,10 +69,12 @@ const Cart = () => {
         )
       )
     );
+    toast.success("Bag quantity updated.");
   };
 
   const handleRemoveItem = (itemId) => {
     dispatch(setItems(cartItems.filter((item) => item._id !== itemId)));
+    toast.info("Item removed from bag.");
   };
 
   const { totalCount, subtotal, currency } = useMemo(() => {
@@ -96,27 +99,8 @@ const Cart = () => {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-white">
-      {/* Top Navbar */}
-      <nav className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="text-xl font-bold tracking-widest uppercase"
-              style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
-            >
-              Dripora.
-            </Link>
-            <span className="h-3.5 w-px bg-zinc-800" />
-            <Link
-              to="/"
-              className="text-xs font-medium tracking-wide text-zinc-400 transition-colors hover:text-[#F5C518]"
-            >
-              ← Continue Shopping
-            </Link>
-          </div>
-        </div>
-      </nav>
+     
+    
 
       <main className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:py-14">
         {/* Page Header */}
@@ -374,6 +358,7 @@ const Cart = () => {
 
               <button
                 type="button"
+                onClick={() => toast.info("Checkout is coming soon.")}
                 className="mt-7 w-full rounded-xl py-4 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98]"
                 style={{
                   backgroundColor: "#F5C518",

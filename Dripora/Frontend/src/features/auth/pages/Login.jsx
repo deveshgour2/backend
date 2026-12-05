@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../hook/useAuth";
 import { useNavigate } from "react-router";
 import ContinueWithGoogle from "../components/ContinueWithGoogle";
+import { toast } from "../../../components/Toaster";
 
 const Login = () => {
   const { handleLogin } = useAuth();
@@ -16,8 +17,13 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleLogin({ email: form.email, password: form.password });
-    navigate('/')
+    try {
+      await handleLogin({ email: form.email, password: form.password });
+      toast.success("Signed in successfully.");
+      navigate("/");
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Invalid email or password.");
+    }
   };
 
   return (

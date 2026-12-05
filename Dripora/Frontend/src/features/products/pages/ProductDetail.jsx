@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useProduct } from "../hooks/useProduct";
 import { useCart } from "../../cart/hook/useCart";
+import { toast } from "../../../components/Toaster";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -140,28 +141,6 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-white">
-      {/* Top Navbar */}
-      <nav className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="text-xl font-bold tracking-widest uppercase"
-              style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
-            >
-              Dripora.
-            </Link>
-            <span className="h-3.5 w-px bg-zinc-800" />
-            <button
-              type="button"
-              onClick={() => navigate(-1)}
-              className="text-xs font-medium tracking-wide text-zinc-400 transition-colors hover:text-[#F5C518]"
-            >
-              ← Back
-            </button>
-          </div>
-        </div>
-      </nav>
 
       <main className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:py-14">
         {loading ? (
@@ -376,15 +355,23 @@ const ProductDetail = () => {
                 </p>
               </div>
 
-              {/* Action Buttons (No functionality for now) */}
+              {/* Action Buttons */}
               <div className="mt-10 flex flex-col gap-3.5 sm:flex-row">
                 <button
-                onClick={()=>{
-                  handleAddItem({
-                    productId:product._id,
-                    variantId:selectedVariant._id,
-                  })
-                }}
+                  onClick={async () => {
+                    try {
+                      await handleAddItem({
+                        productId: product._id,
+                        variantId: selectedVariant?._id,
+                      });
+                      toast.success("Added to your shopping bag.");
+                    } catch (err) {
+                      toast.error(
+                        err?.response?.data?.message ||
+                          "Could not add item to bag."
+                      );
+                    }
+                  }}
                   type="button"
                   className="flex-1 rounded-xl border border-zinc-700 bg-[#121215] px-6 py-4 text-xs font-bold uppercase tracking-widest text-white transition-all hover:border-[#F5C518] hover:text-[#F5C518] active:scale-[0.98]"
                 >
@@ -392,6 +379,7 @@ const ProductDetail = () => {
                 </button>
                 <button
                   type="button"
+                  onClick={() => toast.info("Checkout is coming soon.")}
                   className="flex-1 rounded-xl px-6 py-4 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98]"
                   style={{
                     backgroundColor: "#F5C518",

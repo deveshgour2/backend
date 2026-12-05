@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useProduct } from "../hooks/useProduct";
+import { toast } from "../../../components/Toaster";
 
 const MAX_VARIANT_IMAGES = 7;
 
@@ -234,6 +235,7 @@ const SellerPRoductDetail = () => {
     setVariantImages([]);
     setVariantError("");
     setShowVariantForm(false);
+    toast.success("Product variant created.");
   };
 
   // Stock management for existing variants
@@ -245,6 +247,7 @@ const SellerPRoductDetail = () => {
         v._id === variantId ? { ...v, stock: clamped } : v
       ),
     }));
+    toast.success(`Stock updated to ${clamped}.`);
   };
 
   return (
