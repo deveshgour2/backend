@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 import { useProduct } from "../hooks/useProduct";
 import { useNavigate } from "react-router";
+import { setSearchQuery } from "../state/product.slice";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -28,15 +29,16 @@ const formatPrice = (price) => {
 
 const Home = () => {
 
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const products = useSelector((state) => state.product.products);
+  const search = useSelector((state) => state.product.searchQuery || "");
   const user = useSelector((state) => state.auth.user);
   const { handleGetAllProducts } = useProduct();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
@@ -82,9 +84,7 @@ const Home = () => {
   const isSeller = user?.role === "seller" || user?.isSeller;
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
-      {/* Top Navbar */}
-    
+    <div className="min-h-screen bg-[#09090b] text-white">    
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:py-14">
@@ -116,6 +116,8 @@ const Home = () => {
           </p>
         </header>
 
+        
+
         {/* Mobile Search */}
         <div className="relative mb-8 sm:hidden">
           <svg
@@ -135,7 +137,7 @@ const Home = () => {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => dispatch(setSearchQuery(e.target.value))}
             placeholder="Search collection..."
             className="w-full rounded-xl border border-zinc-800 bg-[#121215] py-3 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-[#F5C518] focus:ring-2 focus:ring-[#F5C518]/15"
           />
@@ -184,7 +186,7 @@ const Home = () => {
             {search.trim() && (
               <button
                 type="button"
-                onClick={() => setSearch("")}
+                onClick={() => dispatch(setSearchQuery(""))}
                 className="mt-6 rounded-xl border border-zinc-700 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-zinc-300 transition-colors hover:border-[#F5C518] hover:text-[#F5C518]"
               >
                 Clear Search

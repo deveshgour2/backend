@@ -30,7 +30,7 @@ const formatPrice = (amount, currency = "INR") => {
 
 const Cart = () => {
   const dispatch = useDispatch();
-  const { handleGetCart } = useCart();
+  const { handleGetCart, handleIncrementCartItem } = useCart();
   const cartItems = useSelector((state) => state.cart.items) || [];
 
   const [loading, setLoading] = useState(true);
@@ -274,13 +274,20 @@ const Cart = () => {
                             </span>
                             <button
                               type="button"
-                              onClick={() =>
-                                handleQuantityChange(
-                                  item._id,
-                                  qty + 1,
-                                  maxStock
-                                )
-                              }
+                              onClick={async () => {
+                                try {
+                                  await handleIncrementCartItem({
+                                    productId: product._id,
+                                    variantId: item.variant,
+                                  });
+                                  toast.success("Bag quantity updated.");
+                                } catch (err) {
+                                  toast.error(
+                                    err?.response?.data?.message ||
+                                      "Could not update quantity."
+                                  );
+                                }
+                              }}
                               disabled={maxStock != null && qty >= maxStock}
                               aria-label="Increase quantity"
                               className="px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:text-[#F5C518] disabled:opacity-40"

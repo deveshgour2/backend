@@ -1,7 +1,7 @@
 import express from "express";
 import {  authenticateUser } from "../middlewares/auth.middleware.js";
-import { validateAddToCart } from "../validators/cart.validator.js";
-import { addToCart, getCart } from "../controllers/cart.controller.js";
+import { validateAddToCart, validateIncrementCartItemQuantity } from "../validators/cart.validator.js";
+import { addToCart, getCart, incrementCartItemQuantity } from "../controllers/cart.controller.js";
 
 const router = express.Router();
 
@@ -21,5 +21,17 @@ router.post("/add/:productId/:variantId", authenticateUser,validateAddToCart, ad
  * @access Private (User only)
  */
 router.get("/", authenticateUser, getCart)
+
+/**
+ * @route PATCH /api/cart/quantity/increment/:productId/:variantId
+ * @desc Update the quantity of an item in the cart by incrementing it by 1
+ * @access Private (User only)  
+ * @arguments productId: ID of the product to update in the cart
+ * @arguments variantId: ID of the variant to update in the cart
+ * @arguments quantity: New quantity of the item in the cart
+ */
+
+router.patch("/quantity/increment/:productId/:variantId", authenticateUser, validateIncrementCartItemQuantity,incrementCartItemQuantity)
+
 
 export default router;
