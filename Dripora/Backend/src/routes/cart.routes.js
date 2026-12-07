@@ -1,7 +1,7 @@
 import express from "express";
 import {  authenticateUser } from "../middlewares/auth.middleware.js";
-import { validateAddToCart, validateIncrementCartItemQuantity } from "../validators/cart.validator.js";
-import { addToCart, getCart, incrementCartItemQuantity } from "../controllers/cart.controller.js";
+import { validateAddToCart, validateIncrementCartItemQuantity, validateDecrementCartItemQuantity} from "../validators/cart.validator.js";
+import { addToCart, getCart, incrementCartItemQuantity,decrementCartItemQuantity } from "../controllers/cart.controller.js";
 
 const router = express.Router();
 
@@ -33,5 +33,16 @@ router.get("/", authenticateUser, getCart)
 
 router.patch("/quantity/increment/:productId/:variantId", authenticateUser, validateIncrementCartItemQuantity,incrementCartItemQuantity)
 
+
+/**
+ * @route PATCH /api/cart/quantity/decrement/:productId/:variantId
+ * @desc Update the quantity of an item in the cart by decrementing it by 1
+ * @access Private (User only)
+ * @arguments productId: ID of the product to update in the cart
+ * @arguments variantId: ID of the variant to update in the cart
+ * @arguments quantity: New quantity of the item in the cart
+ */
+
+router.patch("/quantity/decrement/:productId/:variantId", authenticateUser, validateDecrementCartItemQuantity, decrementCartItemQuantity);
 
 export default router;
