@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hook/useAuth";
-import { useNavigate } from "react-router";
 import ContinueWithGoogle from "../components/ContinueWithGoogle";
 import { toast } from "../../../components/Toaster";
+import ThemeToggle from "../../../components/ThemeToggle";
 
 const Login = () => {
   const { handleLogin } = useAuth();
@@ -27,82 +28,67 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] flex">
-
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex transition-colors duration-200">
       {/* ── LEFT: Full-height image panel (desktop only) ── */}
-      <div className="hidden lg:block lg:w-[58%] relative overflow-hidden">
+      <div className="hidden lg:block lg:w-[58%] relative overflow-hidden bg-[#09090B]">
         <img
           src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1200&q=85&fit=crop"
           alt="Dripora fashion"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Right-side fade into the dark form panel */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#09090b]" />
-        {/* Bottom vignette for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/85 via-[#09090b]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-        {/* Top-left brand */}
         <div className="absolute top-10 left-10 z-10">
-          <span
-            className="text-xl font-bold tracking-widest uppercase"
-            style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
+          <Link
+            to="/"
+            className="text-xl font-bold tracking-widest uppercase text-[#F5C518]"
           >
             Dripora.
-          </span>
+          </Link>
         </div>
 
-        {/* Bottom-left editorial copy */}
         <div className="absolute bottom-12 left-10 z-10 max-w-sm">
-          <p
-            className="text-5xl font-bold leading-tight text-white"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            Welcome{" "}
-            <span style={{ color: "#F5C518" }}>back.</span>
+          <p className="font-editorial text-5xl font-bold leading-tight text-white">
+            Welcome <span className="text-[#F5C518]">back.</span>
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-            Step back into a world of curated fashion and
-            effortless style made just for you.
+          <p className="mt-4 text-sm leading-relaxed text-zinc-200">
+            Step back into a world of curated fashion and effortless style made
+            just for you.
           </p>
         </div>
       </div>
 
       {/* ── RIGHT: Form panel ── */}
-      <div className="flex flex-1 flex-col justify-center px-8 py-16 lg:px-16 xl:px-20">
+      <div className="relative flex flex-1 flex-col justify-center px-8 py-16 lg:px-16 xl:px-20">
+        <div className="absolute top-6 right-6">
+          <ThemeToggle />
+        </div>
 
         {/* Mobile-only brand */}
         <div className="mb-10 lg:hidden">
-          <span
-            className="text-2xl font-bold tracking-widest uppercase"
-            style={{ color: "#F5C518" }}
+          <Link
+            to="/"
+            className="text-2xl font-bold tracking-widest uppercase text-[var(--accent)]"
           >
             Dripora.
-          </span>
+          </Link>
         </div>
 
-        {/* Form header */}
         <div className="mb-10">
-          <p
-            className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "#F5C518" }}
-          >
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
             Welcome to Dripora
           </p>
-          <h2
-            className="text-4xl font-bold text-white leading-tight"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
+          <h2 className="font-editorial text-4xl font-bold leading-tight text-[var(--text-primary)]">
             Sign In
           </h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-7 max-w-sm w-full">
-
           {/* Email */}
           <div className="flex flex-col gap-1">
             <label
               htmlFor="email"
-              className="text-xs font-medium text-zinc-500 uppercase tracking-widest"
+              className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
             >
               Email Address
             </label>
@@ -114,7 +100,7 @@ const Login = () => {
               placeholder="hello@example.com"
               value={form.email}
               onChange={handleChange}
-              className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+              className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
             />
           </div>
 
@@ -123,11 +109,16 @@ const Login = () => {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="password"
-                className="text-xs font-medium text-zinc-500 uppercase tracking-widest"
+                className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
               >
                 Password
               </label>
-           
+              <a
+                href="/forgot-password"
+                className="text-xs text-[var(--accent)] transition-colors hover:underline"
+              >
+                Forgot password?
+              </a>
             </div>
             <div className="relative">
               <input
@@ -138,12 +129,12 @@ const Login = () => {
                 placeholder="••••••••"
                 value={form.password}
                 onChange={handleChange}
-                className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 pr-8 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+                className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 pr-8 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-0 top-1 text-zinc-600 transition-colors hover:text-zinc-300"
+                className="absolute right-0 top-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -160,42 +151,29 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Submit */}
           <div className="pt-2">
             <button
               type="submit"
-              className="w-full py-3.5 text-sm font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98]"
-              style={{
-                backgroundColor: "#F5C518",
-                boxShadow: "0 0 0 0 rgba(245,197,24,0)",
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.boxShadow =
-                  "0 0 24px 6px rgba(245,197,24,0.2)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.boxShadow =
-                  "0 0 0 0 rgba(245,197,24,0)")
-              }
+              className="w-full rounded-lg bg-[var(--accent)] py-3.5 text-sm font-bold uppercase tracking-widest text-[var(--accent-text)] transition-all hover:brightness-110 active:scale-[0.98]"
             >
               Sign In
             </button>
-            <p className="my-2.5 text-center text-xs uppercase tracking-widest text-zinc-500">or</p>
 
-            <ContinueWithGoogle/>
+            <p className="my-2.5 text-center text-xs uppercase tracking-widest text-[var(--text-secondary)]">
+              or
+            </p>
+            <ContinueWithGoogle />
           </div>
         </form>
 
-        {/* Footer */}
-        <p className="mt-8 text-sm text-zinc-500 max-w-sm">
+        <p className="mt-8 text-sm text-[var(--text-secondary)] max-w-sm">
           Don&apos;t have an account?{" "}
-          <a
-            href="/register"
-            className="font-medium hover:underline"
-            style={{ color: "#F5C518" }}
+          <Link
+            to="/register"
+            className="font-medium text-[var(--accent)] hover:underline"
           >
             Create one
-          </a>
+          </Link>
         </p>
       </div>
     </div>

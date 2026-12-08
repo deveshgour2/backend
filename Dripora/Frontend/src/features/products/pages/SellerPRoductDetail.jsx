@@ -251,46 +251,33 @@ const SellerPRoductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
-      {/* Top Navbar */}
-      <nav className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/seller/dashboard"
-              className="text-xl font-bold tracking-widest uppercase"
-              style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
-            >
-              Dripora.
-            </Link>
-            <span className="h-3.5 w-px bg-zinc-800" />
-            <button
-              type="button"
-              onClick={() => navigate("/seller/dashboard")}
-              className="text-xs font-medium tracking-wide text-zinc-400 transition-colors hover:text-[#F5C518]"
-            >
-              ← Back to Studio
-            </button>
-          </div>
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-14">
+        <div className="mb-8">
+          <button
+            type="button"
+            onClick={() => navigate("/seller/dashboard")}
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+          >
+            <span>←</span>
+            <span>Back to Studio</span>
+          </button>
         </div>
-      </nav>
-
-      <main className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:py-14">
         {loading ? (
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="animate-pulse lg:col-span-5">
-              <div className="aspect-[3/4] w-full rounded-2xl bg-zinc-900" />
+              <div className="aspect-[3/4] w-full rounded-2xl bg-[var(--bg-muted)]" />
             </div>
             <div className="animate-pulse space-y-5 lg:col-span-7">
               <div className="h-4 w-32 rounded bg-zinc-800" />
               <div className="h-10 w-2/3 rounded bg-zinc-800" />
-              <div className="h-24 w-full rounded bg-zinc-900" />
+              <div className="h-24 w-full rounded bg-[var(--bg-muted)]" />
             </div>
           </div>
         ) : error || !product ? (
-          <div className="rounded-2xl border border-zinc-800 bg-[#121215] px-6 py-16 text-center">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 py-16 text-center">
             <p
-              className="text-2xl font-medium text-white"
+              className="text-2xl font-medium text-[var(--text-primary)]"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               {error || "Product not found"}
@@ -298,7 +285,7 @@ const SellerPRoductDetail = () => {
             <Link
               to="/seller/dashboard"
               className="mt-6 inline-block rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110"
-              style={{ backgroundColor: "#F5C518" }}
+              style={{ backgroundColor: "var(--accent)" }}
             >
               Back to Studio
             </Link>
@@ -317,8 +304,8 @@ const SellerPRoductDetail = () => {
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         className={`aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-xl border transition-all sm:w-full ${idx === activeIndex
-                            ? "border-[#F5C518] opacity-100"
-                            : "border-zinc-800 opacity-55 hover:opacity-90"
+                            ? "border-[var(--accent)] opacity-100"
+                            : "border-[var(--border-color)] opacity-55 hover:opacity-90"
                           }`}
                       >
                         <img
@@ -331,8 +318,8 @@ const SellerPRoductDetail = () => {
                   </div>
                 )}
 
-                <div className="relative flex-1 overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#121215]">
-                  <div className="aspect-[3/4] w-full bg-zinc-900">
+                <div className="relative flex-1 overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+                  <div className="aspect-[3/4] w-full bg-[var(--bg-muted)]">
                     {images[activeIndex]?.url ? (
                       <img
                         src={images[activeIndex].url}
@@ -352,44 +339,44 @@ const SellerPRoductDetail = () => {
               <div className="flex flex-col justify-center lg:col-span-7">
                 <p
                   className="text-xs font-semibold uppercase tracking-[0.2em]"
-                  style={{ color: "#F5C518" }}
+                  style={{ color: "var(--accent)" }}
                 >
                   Seller Studio • Product Detail
                 </p>
                 <h1
-                  className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+                  className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   {product.title}
                 </h1>
                 <p
                   className="mt-3 text-2xl font-semibold"
-                  style={{ color: "#F5C518" }}
+                  style={{ color: "var(--accent)" }}
                 >
                   {formatPrice(product.price)}
                 </p>
 
-                <p className="mt-5 text-sm leading-relaxed text-zinc-300 whitespace-pre-line">
+                <p className="mt-5 text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-line">
                   {product.description}
                 </p>
 
                 {/* Quick Stats */}
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:max-w-sm">
-                  <div className="rounded-xl border border-zinc-800 bg-[#121215] p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-zinc-500">
+                  <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4">
+                    <p className="text-[11px] font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                       Variants
                     </p>
-                    <p className="mt-1 text-2xl font-semibold text-white">
+                    <p className="mt-1 text-2xl font-semibold text-[var(--text-primary)]">
                       {variants.length}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zinc-800 bg-[#121215] p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-widest text-zinc-500">
+                  <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4">
+                    <p className="text-[11px] font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                       Total Stock
                     </p>
                     <p
                       className="mt-1 text-2xl font-semibold"
-                      style={{ color: "#F5C518" }}
+                      style={{ color: "var(--accent)" }}
                     >
                       {totalStock}
                     </p>
@@ -399,17 +386,17 @@ const SellerPRoductDetail = () => {
             </section>
 
             {/* ── SECTION 2: Product Variants & Stock Management ── */}
-            <section className="border-t border-zinc-800/80 pt-12">
+            <section className="border-t border-[var(--border-color)] pt-12">
               <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p
                     className="text-xs font-semibold uppercase tracking-[0.2em]"
-                    style={{ color: "#F5C518" }}
+                    style={{ color: "var(--accent)" }}
                   >
                     Inventory & Options
                   </p>
                   <h2
-                    className="mt-1 text-2xl font-semibold text-white sm:text-3xl"
+                    className="mt-1 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     Product Variants
@@ -421,7 +408,7 @@ const SellerPRoductDetail = () => {
                   onClick={() => setShowVariantForm((v) => !v)}
                   className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98]"
                   style={{
-                    backgroundColor: "#F5C518",
+                    backgroundColor: "var(--accent)",
                     boxShadow: "0 0 24px rgba(245, 197, 24, 0.2)",
                   }}
                 >
@@ -433,13 +420,13 @@ const SellerPRoductDetail = () => {
               {showVariantForm && (
                 <form
                   onSubmit={handleCreateVariant}
-                  className="mb-10 space-y-7 rounded-2xl border border-zinc-800 bg-[#121215] p-6 sm:p-8"
+                  className="mb-10 space-y-7 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8"
                 >
-                  <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
-                    <h3 className="text-lg font-semibold text-white">
+                  <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+                    <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                       Create New Variant
                     </h3>
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-[var(--text-secondary)]">
                       At least 1 attribute required
                     </span>
                   </div>
@@ -447,8 +434,8 @@ const SellerPRoductDetail = () => {
                   {/* Dynamic Attributes */}
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="text-xs font-medium uppercase tracking-widest text-zinc-400">
-                        Attributes <span style={{ color: "#F5C518" }}>*</span>
+                      <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
+                        Attributes <span style={{ color: "var(--accent)" }}>*</span>
                       </label>
                       <div className="flex flex-wrap items-center gap-2">
                         {QUICK_ATTRIBUTES.map((preset) => (
@@ -456,7 +443,7 @@ const SellerPRoductDetail = () => {
                             key={preset}
                             type="button"
                             onClick={() => addAttributeRow(preset)}
-                            className="rounded-lg border border-zinc-800 bg-[#18181b] px-2.5 py-1 text-[11px] font-medium text-zinc-400 transition-colors hover:border-[#F5C518] hover:text-[#F5C518]"
+                            className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                           >
                             + {preset}
                           </button>
@@ -477,7 +464,7 @@ const SellerPRoductDetail = () => {
                             onChange={(e) =>
                               handleAttributeChange(idx, "key", e.target.value)
                             }
-                            className="flex-1 rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+                            className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-zinc-600 outline-none transition-all focus:border-[var(--accent)]"
                           />
                           <input
                             type="text"
@@ -490,14 +477,14 @@ const SellerPRoductDetail = () => {
                                 e.target.value
                               )
                             }
-                            className="flex-1 rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+                            className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-zinc-600 outline-none transition-all focus:border-[var(--accent)]"
                           />
                           {attributes.length > 1 && (
                             <button
                               type="button"
                               onClick={() => removeAttributeRow(idx)}
                               aria-label="Remove attribute"
-                              className="rounded-xl border border-zinc-800 px-3.5 py-3 text-xs text-zinc-400 transition-colors hover:border-red-500/40 hover:text-red-400"
+                              className="rounded-xl border border-[var(--border-color)] px-3.5 py-3 text-xs text-[var(--text-secondary)] transition-colors hover:border-red-500/40 hover:text-red-400"
                             >
                               Remove
                             </button>
@@ -509,7 +496,7 @@ const SellerPRoductDetail = () => {
                     <button
                       type="button"
                       onClick={() => addAttributeRow("")}
-                      className="text-xs font-semibold uppercase tracking-wider text-[#F5C518] hover:underline"
+                      className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] hover:underline"
                     >
                       + Add Another Attribute
                     </button>
@@ -518,7 +505,7 @@ const SellerPRoductDetail = () => {
                   {/* Stock & Optional Price */}
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+                      <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                         Initial Stock
                       </label>
                       <input
@@ -526,12 +513,12 @@ const SellerPRoductDetail = () => {
                         min="0"
                         value={variantStock}
                         onChange={(e) => setVariantStock(e.target.value)}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#F5C518]"
+                        className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all focus:border-[var(--accent)]"
                       />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+                      <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                         Price Amount{" "}
                         <span className="text-zinc-600">(Optional)</span>
                       </label>
@@ -542,12 +529,12 @@ const SellerPRoductDetail = () => {
                         placeholder="Uses base price if empty"
                         value={variantPriceAmount}
                         onChange={(e) => setVariantPriceAmount(e.target.value)}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+                        className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-zinc-600 outline-none transition-all focus:border-[var(--accent)]"
                       />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+                      <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                         Currency{" "}
                         <span className="text-zinc-600">(Optional)</span>
                       </label>
@@ -556,10 +543,10 @@ const SellerPRoductDetail = () => {
                         onChange={(e) =>
                           setVariantPriceCurrency(e.target.value)
                         }
-                        className="w-full cursor-pointer rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#F5C518]"
+                        className="w-full cursor-pointer rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all focus:border-[var(--accent)]"
                       >
                         {CURRENCIES.map((c) => (
-                          <option key={c} value={c} className="bg-[#18181b]">
+                          <option key={c} value={c} className="bg-[var(--bg-primary)]">
                             {c}
                           </option>
                         ))}
@@ -570,11 +557,11 @@ const SellerPRoductDetail = () => {
                   {/* Optional Variant Images (up to 7) */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+                      <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                         Variant Images{" "}
                         <span className="text-zinc-600">(Optional, up to 7)</span>
                       </label>
-                      <span className="text-xs font-medium text-[#F5C518]">
+                      <span className="text-xs font-medium text-[var(--accent)]">
                         {variantImages.length} / {MAX_VARIANT_IMAGES}
                       </span>
                     </div>
@@ -583,7 +570,7 @@ const SellerPRoductDetail = () => {
                       {variantImages.map((img) => (
                         <div
                           key={img.id}
-                          className="group relative h-20 w-16 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900"
+                          className="group relative h-20 w-16 overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-muted)]"
                         >
                           <img
                             src={img.preview}
@@ -593,7 +580,7 @@ const SellerPRoductDetail = () => {
                           <button
                             type="button"
                             onClick={() => handleRemoveVariantImage(img.id)}
-                            className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-xs text-white opacity-0 transition-opacity hover:bg-[#F5C518] hover:text-black group-hover:opacity-100"
+                            className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/80 text-xs text-[var(--text-primary)] opacity-0 transition-opacity hover:bg-[var(--accent)] hover:text-black group-hover:opacity-100"
                           >
                             ×
                           </button>
@@ -604,7 +591,7 @@ const SellerPRoductDetail = () => {
                         <button
                           type="button"
                           onClick={() => variantFileInputRef.current?.click()}
-                          className="flex h-20 w-20 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-700 bg-[#18181b]/60 text-zinc-400 transition-colors hover:border-[#F5C518] hover:text-[#F5C518]"
+                          className="flex h-20 w-20 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           <span className="text-lg leading-none">+</span>
                           <span className="mt-1 text-[10px] uppercase tracking-wider">
@@ -639,14 +626,14 @@ const SellerPRoductDetail = () => {
                     <button
                       type="button"
                       onClick={() => setShowVariantForm(false)}
-                      className="rounded-xl border border-zinc-800 px-5 py-3 text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-white"
+                      className="rounded-xl border border-[var(--border-color)] px-5 py-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       className="rounded-xl px-7 py-3 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110"
-                      style={{ backgroundColor: "#F5C518" }}
+                      style={{ backgroundColor: "var(--accent)" }}
                     >
                       Create Variant
                     </button>
@@ -656,14 +643,14 @@ const SellerPRoductDetail = () => {
 
               {/* ── Variant List ── */}
               {variants.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-zinc-800 bg-[#121215]/50 px-6 py-16 text-center">
+                <div className="rounded-2xl border border-dashed border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 py-16 text-center">
                   <p
-                    className="text-xl font-medium text-white"
+                    className="text-xl font-medium text-[var(--text-primary)]"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     No variants created yet
                   </p>
-                  <p className="mt-2 text-sm text-zinc-400">
+                  <p className="mt-2 text-sm text-[var(--text-secondary)]">
                     Add variants like size, color, storage, or voltage and
                     manage their stock here.
                   </p>
@@ -681,11 +668,11 @@ const SellerPRoductDetail = () => {
                     return (
                       <div
                         key={variant._id || idx}
-                        className="flex flex-col gap-5 rounded-2xl border border-zinc-800/90 bg-[#121215] p-5 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 sm:flex-row sm:items-center sm:justify-between"
                       >
                         {/* Left: Thumbnail + Attributes + Price */}
                         <div className="flex items-start gap-4">
-                          <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                          <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-muted)]">
                             {variantThumb ? (
                               <img
                                 src={variantThumb}
@@ -704,10 +691,10 @@ const SellerPRoductDetail = () => {
                               {attrEntries.map(([k, v]) => (
                                 <span
                                   key={k}
-                                  className="rounded-lg border border-zinc-800 bg-[#18181b] px-2.5 py-1 text-xs text-zinc-300"
+                                  className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
                                 >
-                                  <span className="text-zinc-500">{k}:</span>{" "}
-                                  <span className="font-medium text-white">
+                                  <span className="text-[var(--text-secondary)]">{k}:</span>{" "}
+                                  <span className="font-medium text-[var(--text-primary)]">
                                     {v}
                                   </span>
                                 </span>
@@ -717,7 +704,7 @@ const SellerPRoductDetail = () => {
                             <div className="flex flex-wrap items-center gap-3 text-sm">
                               <span
                                 className="font-semibold"
-                                style={{ color: "#F5C518" }}
+                                style={{ color: "var(--accent)" }}
                               >
                                 {variant.price?.amount != null
                                   ? formatPrice(variant.price)
@@ -733,11 +720,11 @@ const SellerPRoductDetail = () => {
                         </div>
 
                         {/* Right: Stock Management */}
-                        <div className="flex items-center justify-between gap-3 border-t border-zinc-800/80 pt-4 sm:justify-end sm:border-t-0 sm:pt-0">
-                          <span className="text-xs font-medium uppercase tracking-widest text-zinc-500">
+                        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-color)] pt-4 sm:justify-end sm:border-t-0 sm:pt-0">
+                          <span className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]">
                             Stock
                           </span>
-                          <div className="flex items-center rounded-xl border border-zinc-800 bg-[#18181b]">
+                          <div className="flex items-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]">
                             <button
                               type="button"
                               onClick={() =>
@@ -747,7 +734,7 @@ const SellerPRoductDetail = () => {
                                 )
                               }
                               aria-label="Decrease stock"
-                              className="px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-[#F5C518]"
+                              className="px-3.5 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
                             >
                               −
                             </button>
@@ -758,7 +745,7 @@ const SellerPRoductDetail = () => {
                               onChange={(e) =>
                                 updateVariantStock(variant._id, e.target.value)
                               }
-                              className="w-16 bg-transparent text-center text-sm font-semibold text-white outline-none"
+                              className="w-16 bg-transparent text-center text-sm font-semibold text-[var(--text-primary)] outline-none"
                             />
                             <button
                               type="button"
@@ -769,7 +756,7 @@ const SellerPRoductDetail = () => {
                                 )
                               }
                               aria-label="Increase stock"
-                              className="px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-[#F5C518]"
+                              className="px-3.5 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
                             >
                               +
                             </button>

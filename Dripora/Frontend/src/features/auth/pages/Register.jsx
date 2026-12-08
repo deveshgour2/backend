@@ -1,13 +1,13 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hook/useAuth";
-import { useNavigate } from "react-router";
 import ContinueWithGoogle from "../components/ContinueWithGoogle";
 import { toast } from "../../../components/Toaster";
+import ThemeToggle from "../../../components/ThemeToggle";
 
 const Register = () => {
-
-    const {handleRegister} = useAuth()
-    const navigate = useNavigate()
+  const { handleRegister } = useAuth();
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
@@ -41,80 +41,68 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#09090b] flex">
-
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] flex transition-colors duration-200">
       {/* ── LEFT: Full-height image panel (desktop only) ── */}
-      <div className="hidden lg:block lg:w-[58%] lg:h-full relative overflow-hidden">
+      <div className="hidden lg:block lg:w-[58%] lg:h-full relative overflow-hidden bg-[#09090B]">
         <img
           src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1200&q=85&fit=crop"
           alt="Dripora fashion"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        {/* Right-side fade into the dark form panel */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#09090b]" />
-        {/* Bottom vignette for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/85 via-[#09090b]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-        {/* Top-left brand */}
         <div className="absolute top-10 left-10 z-10">
-          <span
-            className="text-xl font-bold tracking-widest uppercase"
-            style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
+          <Link
+            to="/"
+            className="text-xl font-bold tracking-widest uppercase text-[#F5C518]"
           >
             Dripora.
-          </span>
+          </Link>
         </div>
 
-        {/* Bottom-left editorial copy */}
         <div className="absolute bottom-12 left-10 z-10 max-w-sm">
-          <p
-            className="text-5xl font-bold leading-tight text-white"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            Define your{" "}
-            <span style={{ color: "#F5C518" }}>aesthetic.</span>
+          <p className="font-editorial text-5xl font-bold leading-tight text-white">
+            Define your <span className="text-[#F5C518]">aesthetic.</span>
           </p>
           <p className="mt-4 text-sm leading-relaxed text-zinc-200">
-            Join the exclusive movement of creators and brands
-            redefining the modern fashion landscape.
+            Join the exclusive movement of creators and brands redefining the
+            modern fashion landscape.
           </p>
         </div>
       </div>
 
       {/* ── RIGHT: Form panel ── */}
-      <div className="flex flex-1 flex-col justify-center px-8 py-10 lg:h-full lg:py-6 lg:px-16 xl:px-20">
+      <div className="relative flex flex-1 flex-col justify-center px-8 py-10 lg:h-full lg:py-6 lg:px-16 xl:px-20">
+        <div className="absolute top-6 right-6">
+          <ThemeToggle />
+        </div>
 
         {/* Mobile-only brand */}
         <div className="mb-8 lg:hidden">
-          <span
-            className="text-2xl font-bold tracking-widest uppercase"
-            style={{ color: "#F5C518" }}
+          <Link
+            to="/"
+            className="text-2xl font-bold tracking-widest uppercase text-[var(--accent)]"
           >
             Dripora.
-          </span>
+          </Link>
         </div>
 
-        {/* Form header */}
         <div className="mb-7">
-          <p
-            className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]"
-            style={{ color: "#F5C518" }}
-          >
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
             Welcome to Dripora
           </p>
-          <h2
-            className="text-4xl font-bold text-white leading-tight"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
+          <h2 className="font-editorial text-4xl font-bold leading-tight text-[var(--text-primary)]">
             Elevate Your Style
           </h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5 max-w-sm w-full">
-
           {/* Full Name */}
           <div className="flex flex-col gap-1">
-            <label htmlFor="fullName" className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
+            <label
+              htmlFor="fullName"
+              className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
+            >
               Full Name
             </label>
             <input
@@ -125,13 +113,16 @@ const Register = () => {
               placeholder="e.g. John Doe"
               value={form.fullName}
               onChange={handleChange}
-              className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+              className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
             />
           </div>
 
           {/* Contact Number */}
           <div className="flex flex-col gap-1">
-            <label htmlFor="contactNumber" className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
+            <label
+              htmlFor="contactNumber"
+              className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
+            >
               Contact Number
             </label>
             <input
@@ -139,16 +130,19 @@ const Register = () => {
               name="contactNumber"
               type="tel"
               autoComplete="tel"
-              placeholder="+1 (###) ###-0000"
+              placeholder="+91 00000 00000"
               value={form.contactNumber}
               onChange={handleChange}
-              className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+              className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
             />
           </div>
 
           {/* Email */}
           <div className="flex flex-col gap-1">
-            <label htmlFor="email" className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
+            <label
+              htmlFor="email"
+              className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
+            >
               Email Address
             </label>
             <input
@@ -159,13 +153,16 @@ const Register = () => {
               placeholder="hello@example.com"
               value={form.email}
               onChange={handleChange}
-              className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+              className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
             />
           </div>
 
           {/* Password */}
           <div className="flex flex-col gap-1">
-            <label htmlFor="password" className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
+            <label
+              htmlFor="password"
+              className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
+            >
               Password
             </label>
             <div className="relative">
@@ -177,12 +174,12 @@ const Register = () => {
                 placeholder="••••••••"
                 value={form.password}
                 onChange={handleChange}
-                className="w-full border-b border-zinc-700 bg-transparent pb-2.5 pt-1 pr-8 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518]"
+                className="w-full border-b border-[var(--border-color)] bg-transparent pb-2.5 pt-1 pr-8 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-0 top-1 text-zinc-600 transition-colors hover:text-zinc-300"
+                className="absolute right-0 top-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
@@ -199,11 +196,13 @@ const Register = () => {
             </div>
           </div>
 
-          {/* isSeller checkbox — inline minimal */}
+          {/* isSeller checkbox */}
           <label className="flex cursor-pointer items-center gap-3 select-none">
             <div
-              className={`flex h-4 w-4 shrink-0 items-center justify-center border transition-all ${
-                form.isSeller ? "border-[#F5C518] bg-[#F5C518]" : "border-zinc-600 bg-transparent"
+              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border transition-all ${
+                form.isSeller
+                  ? "border-[var(--accent)] bg-[var(--accent)]"
+                  : "border-[var(--border-color)] bg-transparent"
               }`}
             >
               <input
@@ -215,11 +214,11 @@ const Register = () => {
               />
               {form.isSeller && (
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 6l3 3 5-5" stroke="#09090b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M2 6l3 3 5-5" stroke="var(--accent-text)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </div>
-            <span className="text-sm text-zinc-400">
+            <span className="text-sm text-[var(--text-secondary)]">
               Register as Seller
             </span>
           </label>
@@ -228,33 +227,26 @@ const Register = () => {
           <div className="pt-2">
             <button
               type="submit"
-              className="w-full py-3.5 text-sm font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98]"
-              style={{
-                backgroundColor: "#F5C518",
-                boxShadow: "0 0 0 0 rgba(245,197,24,0)",
-              }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.boxShadow = "0 0 24px 6px rgba(245,197,24,0.2)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.boxShadow = "0 0 0 0 rgba(245,197,24,0)")
-              }
+              className="w-full rounded-lg bg-[var(--accent)] py-3.5 text-sm font-bold uppercase tracking-widest text-[var(--accent-text)] transition-all hover:brightness-110 active:scale-[0.98]"
             >
               Register
             </button>
 
-            <p className="my-2.5 text-center text-xs uppercase tracking-widest text-zinc-500">or</p>
-
-            <ContinueWithGoogle/>
+            <p className="my-2.5 text-center text-xs uppercase tracking-widest text-[var(--text-secondary)]">
+              or
+            </p>
+            <ContinueWithGoogle />
           </div>
         </form>
 
-        {/* Footer */}
-        <p className="mt-5 text-sm text-zinc-500 max-w-sm">
+        <p className="mt-5 text-sm text-[var(--text-secondary)] max-w-sm">
           Already have an A/c?{" "}
-          <a href="/login" className="font-medium hover:underline" style={{ color: "#F5C518" }}>
+          <Link
+            to="/login"
+            className="font-medium text-[var(--accent)] hover:underline"
+          >
             Sign in
-          </a>
+          </Link>
         </p>
       </div>
     </div>
@@ -262,4 +254,3 @@ const Register = () => {
 };
 
 export default Register;
-

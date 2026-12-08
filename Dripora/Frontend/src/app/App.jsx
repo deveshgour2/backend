@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux'
 import { useAuth } from '../features/auth/hook/useAuth'
 import { useEffect } from 'react'
 import Toaster from '../components/Toaster'
+import { ThemeProvider } from '../context/ThemeContext'
 
 function App() {
 
@@ -19,10 +20,12 @@ function App() {
   }, [])
   
 
-  return <>
-    <RouterProvider router={routes}/>
-    <Toaster/>
-  </>
+  return (
+    <ThemeProvider>
+      <RouterProvider router={routes}/>
+      <Toaster/>
+    </ThemeProvider>
+  )
 }
 
 export default App

@@ -160,7 +160,7 @@ export const decrementCartItemQuantity = async (req, res) => {
 
     const itemQuantityInCart = cart.items.findIndex(item => item.product.toString() === productId && item.variant.toString() === variantId)?.quantity || 0;
 
-    if (itemQuantityInCart -1 < 0) {
+    if (itemQuantityInCart >= 1) {
         return res.status(400).json({
             message: `You cannot decrement the quantity below 0`,
             success: false

@@ -2,7 +2,7 @@ const ContinueWithGoogle = () => {
   return (
     <a
       href="/api/auth/google"
-      className="flex h-11 w-full max-w-sm items-center justify-center gap-3 rounded-[4px] border border-[#8E918F] bg-[#131314] px-4 text-sm font-medium text-[#E3E3E3] transition-colors hover:bg-[#1E1F20] focus:outline-none focus:ring-2 focus:ring-[#8E918F]/40 active:bg-[#28292A]"
+      className="flex h-11 w-full max-w-sm items-center justify-center gap-3 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
       style={{ fontFamily: "'Roboto', system-ui, -apple-system, sans-serif" }}
     >
       <svg

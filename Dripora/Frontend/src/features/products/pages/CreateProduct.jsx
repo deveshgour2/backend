@@ -28,7 +28,6 @@ const CreateProduct = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  // Revoke object URLs on unmount to prevent memory leaks
   const imagesRef = useRef(images);
   imagesRef.current = images;
   useEffect(() => {
@@ -59,7 +58,9 @@ const CreateProduct = () => {
     }
 
     if (incoming.length > remainingSlots) {
-      setError(`Only ${remainingSlots} more image${remainingSlots > 1 ? "s" : ""} can be added (max ${MAX_IMAGES}).`);
+      setError(
+        `Only ${remainingSlots} more image${remainingSlots > 1 ? "s" : ""} can be added (max ${MAX_IMAGES}).`
+      );
     } else {
       setError("");
     }
@@ -125,7 +126,7 @@ const CreateProduct = () => {
 
       await handleCreateProduct(formData);
       toast.success("Product published to Dripora.");
-      navigate("/");
+      navigate("/seller/dashboard");
     } catch (err) {
       const msg =
         err?.response?.data?.message ||
@@ -138,58 +139,43 @@ const CreateProduct = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
-      <div className="mx-auto max-w-6xl px-6 py-10 sm:px-8 lg:py-14">
-        {/* Top bar */}
-        <header className="mb-12 flex flex-col gap-6 border-b border-zinc-800/80 pb-8 sm:flex-row sm:items-end sm:justify-between">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-14">
+        <header className="mb-12 flex flex-col gap-6 border-b border-[var(--border-color)] pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-5 flex items-center gap-4">
-              <span
-                className="text-lg font-bold tracking-widest uppercase"
-                style={{ color: "#F5C518", fontFamily: "Inter, sans-serif" }}
-              >
-                Dripora.
-              </span>
-              <span className="h-3.5 w-px bg-zinc-800" />
+            <div className="mb-5">
               <button
                 type="button"
-                onClick={() => navigate(-1)}
-                className="text-xs font-medium tracking-wide text-zinc-400 transition-colors hover:text-[#F5C518]"
+                onClick={() => navigate("/seller/dashboard")}
+                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
               >
-                ← Back
+                <span>←</span>
+                <span>Back to Studio</span>
               </button>
             </div>
 
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.2em]"
-              style={{ color: "#F5C518" }}
-            >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
               Seller Studio • New Listing
             </p>
-            <h1
-              className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
+            <h1 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
               Add New Piece
             </h1>
-            <p className="mt-3 text-sm text-zinc-400">
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">
               Publish a new garment or collection piece to the Dripora catalog.
             </p>
           </div>
         </header>
 
-        {/* Horizontal 2-column form on desktop */}
         <form onSubmit={handleSubmit} className="space-y-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* ── LEFT COLUMN (7/12): Product Details ── */}
-            <section className="space-y-7 rounded-2xl border border-zinc-800/90 bg-[#121215] p-6 sm:p-8 lg:col-span-7">
-              {/* Title */}
+            <section className="space-y-7 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-sm sm:p-8 lg:col-span-7">
               <div className="flex flex-col gap-2">
                 <label
                   htmlFor="title"
-                  className="text-xs font-medium uppercase tracking-widest text-zinc-400"
+                  className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
                 >
-                  Product Title <span style={{ color: "#F5C518" }}>*</span>
+                  Product Title <span className="text-[var(--accent)]">*</span>
                 </label>
                 <input
                   id="title"
@@ -198,17 +184,16 @@ const CreateProduct = () => {
                   placeholder="e.g. Oversized Cashmere Trench Coat"
                   value={form.title}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3.5 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518] focus:ring-2 focus:ring-[#F5C518]/15"
+                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
                 />
               </div>
 
-              {/* Description */}
               <div className="flex flex-col gap-2">
                 <label
                   htmlFor="description"
-                  className="text-xs font-medium uppercase tracking-widest text-zinc-400"
+                  className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
                 >
-                  Description <span style={{ color: "#F5C518" }}>*</span>
+                  Description <span className="text-[var(--accent)]">*</span>
                 </label>
                 <textarea
                   id="description"
@@ -217,25 +202,23 @@ const CreateProduct = () => {
                   placeholder="Describe silhouette, fabric weight, craftsmanship, and fit..."
                   value={form.description}
                   onChange={handleChange}
-                  className="w-full resize-none rounded-xl border border-zinc-800 bg-[#18181b] p-4 text-sm leading-relaxed text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518] focus:ring-2 focus:ring-[#F5C518]/15"
+                  className="w-full resize-none rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-4 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
                 />
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Include fabric composition, care notes, and fit details.
                 </p>
               </div>
 
-              {/* Pricing row (horizontal on sm+) */}
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {/* Price Amount */}
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="priceAmount"
-                    className="text-xs font-medium uppercase tracking-widest text-zinc-400"
+                    className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
                   >
-                    Price Amount <span style={{ color: "#F5C518" }}>*</span>
+                    Price Amount <span className="text-[var(--accent)]">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <span className="pointer-events-none absolute left-4 text-sm font-medium text-zinc-400">
+                    <span className="pointer-events-none absolute left-4 text-sm font-medium text-[var(--text-secondary)]">
                       {activeCurrency.symbol}
                     </span>
                     <input
@@ -247,32 +230,27 @@ const CreateProduct = () => {
                       placeholder="0.00"
                       value={form.priceAmount}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-zinc-800 bg-[#18181b] py-3.5 pr-4 pl-9 text-sm text-white placeholder-zinc-600 outline-none transition-all focus:border-[#F5C518] focus:ring-2 focus:ring-[#F5C518]/15"
+                      className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] py-3.5 pr-4 pl-9 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/60 outline-none transition-all focus:border-[var(--accent)]"
                     />
                   </div>
                 </div>
 
-                {/* Price Currency */}
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="priceCurrency"
-                    className="text-xs font-medium uppercase tracking-widest text-zinc-400"
+                    className="text-xs font-medium uppercase tracking-widest text-[var(--text-secondary)]"
                   >
-                    Currency <span style={{ color: "#F5C518" }}>*</span>
+                    Currency <span className="text-[var(--accent)]">*</span>
                   </label>
                   <select
                     id="priceCurrency"
                     name="priceCurrency"
                     value={form.priceCurrency}
                     onChange={handleChange}
-                    className="w-full cursor-pointer rounded-xl border border-zinc-800 bg-[#18181b] px-4 py-3.5 text-sm text-white outline-none transition-all focus:border-[#F5C518] focus:ring-2 focus:ring-[#F5C518]/15"
+                    className="w-full cursor-pointer rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-3.5 text-sm text-[var(--text-primary)] outline-none transition-all focus:border-[var(--accent)]"
                   >
                     {CURRENCIES.map((currency) => (
-                      <option
-                        key={currency.code}
-                        value={currency.code}
-                        className="bg-[#18181b] text-white"
-                      >
+                      <option key={currency.code} value={currency.code}>
                         {currency.label}
                       </option>
                     ))}
@@ -282,25 +260,17 @@ const CreateProduct = () => {
             </section>
 
             {/* ── RIGHT COLUMN (5/12): Product Imagery (up to 7) ── */}
-            <section className="flex flex-col justify-between space-y-6 rounded-2xl border border-zinc-800/90 bg-[#121215] p-6 sm:p-8 lg:col-span-5">
+            <section className="flex flex-col justify-between space-y-6 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-sm sm:p-8 lg:col-span-5">
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium uppercase tracking-widest text-zinc-300">
-                    Product Imagery <span style={{ color: "#F5C518" }}>*</span>
+                  <label className="text-xs font-medium uppercase tracking-widest text-[var(--text-primary)]">
+                    Product Imagery <span className="text-[var(--accent)]">*</span>
                   </label>
-                  <span
-                    className="rounded-full border px-3 py-1 text-xs font-semibold tracking-wider"
-                    style={{
-                      borderColor: "rgba(245, 197, 24, 0.35)",
-                      color: "#F5C518",
-                      backgroundColor: "rgba(245, 197, 24, 0.08)",
-                    }}
-                  >
+                  <span className="rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold tracking-wider text-[var(--accent)]">
                     {images.length} / {MAX_IMAGES}
                   </span>
                 </div>
 
-                {/* Dropzone */}
                 <div
                   role="button"
                   tabIndex={0}
@@ -324,10 +294,10 @@ const CreateProduct = () => {
                   onDrop={handleDrop}
                   className={`group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-8 text-center transition-all ${
                     images.length >= MAX_IMAGES
-                      ? "cursor-not-allowed border-zinc-800 bg-[#18181b]/30 opacity-50"
+                      ? "cursor-not-allowed border-[var(--border-color)] bg-[var(--bg-muted)] opacity-50"
                       : isDragging
-                      ? "border-[#F5C518] bg-[#F5C518]/10"
-                      : "border-zinc-700 bg-[#18181b]/50 hover:border-[#F5C518] hover:bg-[#18181b]"
+                      ? "border-[var(--accent)] bg-[var(--accent)]/10"
+                      : "border-[var(--border-color)] bg-[var(--bg-primary)] hover:border-[var(--accent)]"
                   }`}
                 >
                   <input
@@ -343,10 +313,7 @@ const CreateProduct = () => {
                     className="hidden"
                   />
 
-                  <div
-                    className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-zinc-800 bg-[#09090b]"
-                    style={{ color: "#F5C518" }}
-                  >
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--accent)]">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-5 w-5"
@@ -363,17 +330,16 @@ const CreateProduct = () => {
                     </svg>
                   </div>
 
-                  <p className="text-sm font-medium text-white transition-colors group-hover:text-[#F5C518]">
+                  <p className="text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
                     {images.length >= MAX_IMAGES
                       ? "Maximum 7 images reached"
                       : "Drop garment photos here or browse"}
                   </p>
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
                     Up to {MAX_IMAGES} images (JPG, PNG, WEBP)
                   </p>
                 </div>
 
-                {/* 7-slot preview grid */}
                 <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
                   {Array.from({ length: MAX_IMAGES }).map((_, idx) => {
                     const item = images[idx];
@@ -382,7 +348,7 @@ const CreateProduct = () => {
                       return (
                         <div
                           key={item.id}
-                          className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-zinc-800 bg-[#18181b]"
+                          className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-muted)]"
                         >
                           <img
                             src={item.preview}
@@ -391,10 +357,7 @@ const CreateProduct = () => {
                           />
 
                           {idx === 0 && (
-                            <span
-                              className="absolute top-2 left-2 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black"
-                              style={{ backgroundColor: "#F5C518" }}
-                            >
+                            <span className="absolute top-2 left-2 rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
                               Cover
                             </span>
                           )}
@@ -403,7 +366,7 @@ const CreateProduct = () => {
                             type="button"
                             onClick={() => handleRemoveImage(item.id)}
                             aria-label={`Remove image ${idx + 1}`}
-                            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-xs text-white opacity-0 transition-opacity hover:bg-[#F5C518] hover:text-black group-hover:opacity-100"
+                            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-xs text-white opacity-0 transition-opacity hover:bg-[var(--accent)] hover:text-black group-hover:opacity-100"
                           >
                             ×
                           </button>
@@ -416,10 +379,10 @@ const CreateProduct = () => {
                         key={`slot-${idx}`}
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="flex aspect-[3/4] flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-[#18181b]/40 text-zinc-600 transition-colors hover:border-zinc-600 hover:text-zinc-400"
+                        className="flex aspect-[3/4] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
                         <span className="text-base leading-none">+</span>
-                        <span className="mt-1 text-[10px] tracking-wider uppercase">
+                        <span className="mt-1 text-[10px] uppercase tracking-wider">
                           {idx + 1}
                         </span>
                       </button>
@@ -428,36 +391,30 @@ const CreateProduct = () => {
                 </div>
               </div>
 
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[var(--text-secondary)]">
                 First image will be showcased as the cover on collection feeds.
               </p>
             </section>
           </div>
 
-          {/* Error banner */}
           {error && (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500">
               {error}
             </div>
           )}
 
-          {/* Bottom Action Bar */}
-          <div className="flex flex-col-reverse items-stretch justify-end gap-4 border-t border-zinc-800/80 pt-8 sm:flex-row sm:items-center">
+          <div className="flex flex-col-reverse items-stretch justify-end gap-4 border-t border-[var(--border-color)] pt-8 sm:flex-row sm:items-center">
             <button
               type="button"
-              onClick={() => navigate(-1)}
-              className="rounded-xl border border-zinc-800 px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-white"
+              onClick={() => navigate("/seller/dashboard")}
+              className="rounded-xl border border-[var(--border-color)] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
-              style={{
-                backgroundColor: "#F5C518",
-                boxShadow: "0 0 24px rgba(245, 197, 24, 0.2)",
-              }}
+              className="rounded-xl bg-[var(--accent)] px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-[var(--accent-text)] transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Publishing..." : "Publish Product"}
             </button>
