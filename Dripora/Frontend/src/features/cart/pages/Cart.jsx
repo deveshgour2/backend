@@ -33,6 +33,14 @@ const formatPrice = (amount, currency = "INR") => {
   }
 };
 
+const getCurrentCartPrice = (item) => {
+  const product = item.product || {};
+  const matchedVariant = product.variants?.find(
+    (variant) => variant._id === item.variant
+  );
+  return product.price || matchedVariant?.price || item.price;
+};
+
 const Cart = () => {
   const dispatch = useDispatch();
   const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem } =
@@ -134,11 +142,7 @@ const Cart = () => {
 
       cartItems.forEach((item) => {
         const qty = Number(item.quantity) || 1;
-        const matchedVariant = item.product?.variants?.find(
-          (v) => v._id === item.variant
-        );
-        const unitPrice =
-          item.price || matchedVariant?.price || item.product?.price;
+        const unitPrice = getCurrentCartPrice(item);
         if (unitPrice?.currency) curr = unitPrice.currency;
         count += qty;
         sum += (Number(unitPrice?.amount) || 0) * qty;
@@ -264,9 +268,18 @@ const Cart = () => {
                 );
                 const coverUrl =
                   matchedVariant?.image?.[0]?.url || product.images?.[0]?.url;
-                const unitPrice =
-                  item.price || matchedVariant?.price || product.price;
+                const unitPrice = getCurrentCartPrice(item);
                 const itemCurrency = unitPrice?.currency || "INR";
+                const previousPrice = item.price;
+                const priceDifference =
+                  Number(unitPrice?.amount) - Number(previousPrice?.amount);
+                const hasPriceChange =
+                  previousPrice?.amount != null &&
+                  unitPrice?.amount != null &&
+                  Number.isFinite(priceDifference) &&
+                  (previousPrice.currency || "INR") ===
+                    (unitPrice.currency || "INR") &&
+                  priceDifference !== 0;
                 const qty = Number(item.quantity) || 1;
                 const lineTotal = (Number(unitPrice?.amount) || 0) * qty;
                 const attrEntries = Object.entries(
@@ -308,9 +321,7 @@ const Cart = () => {
 
                         <div className="flex flex-1 flex-col justify-between py-0.5">
                           <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                              {product.category || "Dripora Collection"}
-                            </p>
+                           
                             <Link
                               to={`/product/${product._id}`}
                               className="font-editorial mt-1 block text-lg font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent)] sm:text-xl"
@@ -336,9 +347,38 @@ const Cart = () => {
                             )}
 
                             <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
-                              {formatPrice(unitPrice?.amount, itemCurrency)}{" "}
-                              <span className="opacity-75">per piece</span>
+                              {maxStock != null ? (
+                                Number(maxStock) > 0 ? (
+                                  <span className="font-medium text-emerald-500">
+                                    In Stock ({Number(maxStock)} available)
+                                  </span>
+                                ) : (
+                                  <span className="font-medium text-red-500">
+                                    Out of Stock
+                                  </span>
+                                )
+                              ) : (
+                                <span className="opacity-75">Stock unavailable</span>
+                              )}
                             </p>
+                            {hasPriceChange &&
+                              (priceDifference < 0 ? (
+                                <p className="mt-2 text-xs font-medium text-emerald-500">
+                                  You save{" "}
+                                  {formatPrice(
+                                    Math.abs(priceDifference),
+                                    itemCurrency
+                                  )}
+                                  ; you&apos;ll get it at{" "}
+                                  {formatPrice(unitPrice?.amount, itemCurrency)}.
+                                </p>
+                              ) : (
+                                <p className="mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
+                                  Price warning: this product costs{" "}
+                                  {formatPrice(priceDifference, itemCurrency)}{" "}
+                                  more now.
+                                </p>
+                              ))}
                           </div>
 
                           {/* Quantity + Wishlist + Remove Controls */}
