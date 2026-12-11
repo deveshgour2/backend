@@ -33,12 +33,17 @@ const formatPrice = (amount, currency = "INR") => {
   }
 };
 
+const getMatchedVariant = (item) => {
+  const variants = item.product?.variants;
+  if (Array.isArray(variants)) {
+    return variants.find((variant) => variant._id === item.variant);
+  }
+  return variants?._id === item.variant ? variants : undefined;
+};
+
 const getCurrentCartPrice = (item) => {
-  const product = item.product || {};
-  const matchedVariant = product.variants?.find(
-    (variant) => variant._id === item.variant
-  );
-  return product.price || matchedVariant?.price || item.price;
+  const matchedVariant = getMatchedVariant(item);
+  return matchedVariant?.price || item.price || item.product?.price;
 };
 
 const Cart = () => {
@@ -263,9 +268,7 @@ const Cart = () => {
             <section className="space-y-5 lg:col-span-8">
               {cartItems.map((item) => {
                 const product = item.product || {};
-                const matchedVariant = product.variants?.find(
-                  (v) => v._id === item.variant
-                );
+                const matchedVariant = getMatchedVariant(item);
                 const coverUrl =
                   matchedVariant?.image?.[0]?.url || product.images?.[0]?.url;
                 const unitPrice = getCurrentCartPrice(item);

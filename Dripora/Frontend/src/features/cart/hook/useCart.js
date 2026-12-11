@@ -14,7 +14,8 @@ export const useCart = () => {
 
     async function handleGetCart(){
         const data = await getCart()
-        dispatch(setItems(data.cart.items))
+        const cart = Array.isArray(data.cart) ? data.cart[0] : data.cart
+        dispatch(setItems(cart?.items || []))
     }
 
 

@@ -1,6 +1,7 @@
 import cartModel from "../models/cart.model.js";
 import productModel from "../models/product.model.js";
-import {stockOfVariant} from "../dao/product.dao.js";
+import { stockOfVariant } from "../dao/product.dao.js";
+import mongoose from "mongoose";
 
 export const addToCart = async (req, res) => {
     const { productId, variantId } = req.params;
@@ -18,15 +19,15 @@ export const addToCart = async (req, res) => {
         });
     }
 
-     const stock = await stockOfVariant(productId, variantId)
+    const stock = await stockOfVariant(productId, variantId)
 
     const cart = (await cartModel.findOne({ user: req.user._id })) ||
         (await cartModel.create({ user: req.user._id }))
-        
+
     const isProductAlreadyInCart = cart.items.some(item => item.product.toString() === productId && item.variant.toString() === variantId);
 
     if (isProductAlreadyInCart) {
-       const quantityInCart = cart.items.find(item => item.product.toString() === productId && item.variant.toString() === variantId).quantity;
+        const quantityInCart = cart.items.find(item => item.product.toString() === productId && item.variant.toString() === variantId).quantity;
 
         if (quantityInCart + quantity > stock) {
             return res.status(400).json({
@@ -58,7 +59,7 @@ export const addToCart = async (req, res) => {
         product: productId,
         variant: variantId,
         quantity,
-        price:product.price
+        price: product.price
     });
 
     await cart.save();
@@ -72,8 +73,64 @@ export const addToCart = async (req, res) => {
 export const getCart = async (req, res) => {
 
     const user = req.user;
-    
-    const cart = await cartModel.findOne({ user: user._id }).populate("items.product")
+
+    const cart = await cartModel.aggregate(
+        [
+            {
+                $match: {
+                    user: new mongoose.Types.ObjectId(user._id)
+                }
+            },
+            { $unwind: { path: '$items' } },
+            {
+                $lookup: {
+                    from: 'products',
+                    localField: 'items.product',
+                    foreignField: '_id',
+                    as: 'items.product'
+                }
+            },
+            { $unwind: { path: '$items.product' } },
+            {
+                $unwind: { path: '$items.product.variants' }
+            },
+            {
+                $match: {
+                    $expr: {
+                        $eq: [
+                            '$items.variant',
+                            '$items.product.variants._id'
+                        ]
+                    }
+                }
+            },
+            {
+                $addFields: {
+                    itemPrice: {
+                        price: {
+                            $multiply: [
+                                '$items.quantity',
+                                '$items.product.variants.price.amount'
+                            ]
+                        },
+                        currency:
+                            '$items.product.variants.price.currency'
+                    }
+                }
+            },
+            {
+                $group: {
+                    _id: '$_id',
+                    totalPrice: { $sum: '$itemPrice.price' },
+                    currency: {
+                        $first: '$itemPrice.currency'
+                    },
+                    items: { $push: '$items' }
+                }
+            }
+        ],
+        { maxTimeMS: 60000, allowDiskUse: true }
+    )
 
     if (!cart) {
         cart = await cartModel.create({ user: user._id });
@@ -100,9 +157,9 @@ export const incrementCartItemQuantity = async (req, res) => {
             success: false
         });
     }
-    
+
     const cart = await cartModel.findOne({ user: req.user._id });
-    
+
     if (!cart) {
         return res.status(404).json({
             message: "Cart not found",
@@ -114,7 +171,7 @@ export const incrementCartItemQuantity = async (req, res) => {
 
     const itemQuantityInCart = cart.items.findIndex(item => item.product.toString() === productId && item.variant.toString() === variantId)?.quantity || 0;
 
-    if(itemQuantityInCart + 1 > stock) {
+    if (itemQuantityInCart + 1 > stock) {
         return res.status(400).json({
             message: `only ${stock} items left in stock and you already have ${itemQuantityInCart} in your cart`,
             success: false
