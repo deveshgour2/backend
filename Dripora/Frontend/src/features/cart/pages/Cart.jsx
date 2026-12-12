@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useCart } from "../hook/useCart";
 import { setItems } from "../state/cart.slice";
 import { toast } from "../../../components/Toaster";
+import { useRazorpay } from "react-razorpay";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -48,7 +49,7 @@ const getCurrentCartPrice = (item) => {
 
 const Cart = () => {
   const dispatch = useDispatch();
-  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem } =
+  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder } =
     useCart();
   const cartItems = useSelector((state) => state.cart.items) || [];
 
@@ -61,6 +62,9 @@ const Cart = () => {
 
   const [promoInput, setPromoInput] = useState("");
   const [appliedPromo, setAppliedPromo] = useState(null);
+
+  const { isLoading, Razorpay } = useRazorpay();
+  const user = useSelector(state => state.user)
 
   useEffect(() => {
     let ignore = false;
@@ -138,6 +142,37 @@ const Cart = () => {
     setPromoInput("");
     toast.success(`${code} applied — ${match.label}.`);
   };
+
+  async function handleCheckout(){
+      const order = await handleCreateCartOrder()
+      console.log(order);
+
+      const options = {
+      key: "rzp_test_UApx9auHoG5l06",
+      amount: order.amount, // Amount in paise
+      currency: order.currency,
+      name: "Dripora",
+      description: "Test Transaction",
+      order_id: order.id, // Generate order_id on server
+      handler: (response) => {
+        console.log(response);
+        alert("Payment Successful!");
+      },
+      prefill: {
+        name: user?.fullname,
+        email: user?.email,
+        contact: user?.contact,
+      },
+      theme: {
+        color: "#ff0620",
+      },
+    };
+
+    const razorpayInstance = new Razorpay(options);
+    razorpayInstance.open();
+
+      
+  }
 
   const { totalCount, subtotal, discount, grandTotal, currency } =
     useMemo(() => {
@@ -599,7 +634,7 @@ const Cart = () => {
 
               <button
                 type="button"
-                onClick={() => toast.info("Checkout is coming soon.")}
+                onClick={handleCheckout}
                 className="mt-7 w-full rounded-xl bg-[var(--accent)] py-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-text)] transition-all duration-200 hover:brightness-110 active:scale-[0.98]"
               >
                 Proceed to Checkout

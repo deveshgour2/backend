@@ -1,7 +1,7 @@
 import express from "express";
 import {  authenticateUser } from "../middlewares/auth.middleware.js";
 import { validateAddToCart, validateIncrementCartItemQuantity, validateDecrementCartItemQuantity} from "../validators/cart.validator.js";
-import { addToCart, getCart, incrementCartItemQuantity,decrementCartItemQuantity } from "../controllers/cart.controller.js";
+import { addToCart, getCart, incrementCartItemQuantity,decrementCartItemQuantity, createOrderController } from "../controllers/cart.controller.js";
 
 const router = express.Router();
 
@@ -44,5 +44,7 @@ router.patch("/quantity/increment/:productId/:variantId", authenticateUser, vali
  */
 
 router.patch("/quantity/decrement/:productId/:variantId", authenticateUser, validateDecrementCartItemQuantity, decrementCartItemQuantity);
+
+router.post("/payment/create/order",authenticateUser, createOrderController)
 
 export default router;
