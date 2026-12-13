@@ -5,6 +5,7 @@ import { useCart } from "../hook/useCart";
 import { setItems } from "../state/cart.slice";
 import { toast } from "../../../components/Toaster";
 import { useRazorpay } from "react-razorpay";
+import { useNavigate } from "react-router";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -49,7 +50,7 @@ const getCurrentCartPrice = (item) => {
 
 const Cart = () => {
   const dispatch = useDispatch();
-  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder } =
+  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder, handleVerifyCartOrder } =
     useCart();
   const cartItems = useSelector((state) => state.cart.items) || [];
 
@@ -60,11 +61,13 @@ const Cart = () => {
   const [removingId, setRemovingId] = useState(null);
   const [wishlistIds, setWishlistIds] = useState({});
 
+
   const [promoInput, setPromoInput] = useState("");
   const [appliedPromo, setAppliedPromo] = useState(null);
 
   const { isLoading, Razorpay } = useRazorpay();
   const user = useSelector(state => state.user)
+  const navigate = useNavigate()
 
   useEffect(() => {
     let ignore = false;
@@ -154,9 +157,13 @@ const Cart = () => {
       name: "Dripora",
       description: "Test Transaction",
       order_id: order.id, // Generate order_id on server
-      handler: (response) => {
-        console.log(response);
-        alert("Payment Successful!");
+      handler:async  (response) => {
+       
+        const isValid = await handleVerifyCartOrder(response)
+
+        if(isValid){
+          navigate(`/order-success?order_id=${response?.razorpay_order_id}`)
+        }
       },
       prefill: {
         name: user?.fullname,
@@ -170,8 +177,6 @@ const Cart = () => {
 
     const razorpayInstance = new Razorpay(options);
     razorpayInstance.open();
-
-      
   }
 
   const { totalCount, subtotal, discount, grandTotal, currency } =

@@ -8,6 +8,7 @@ import Home from "../features/products/pages/Home";
 import ProductDetail from "../features/products/pages/ProductDetail";
 import SellerPRoductDetail from "../features/products/pages/SellerPRoductDetail";
 import Cart from "../features/cart/pages/Cart";
+import OrderSuccess from "../features/cart/pages/OrderSuccess";
 import { AppLayout } from "./AppLayout";
 
 export const routes = createBrowserRouter([
@@ -34,6 +35,10 @@ export const routes = createBrowserRouter([
     {
         path:"/cart",
         element:<Protected><Cart/></Protected>
+    },
+    {
+        path:"/order-success",
+        element:<OrderSuccess/>
     },
     {
         path:"/seller",

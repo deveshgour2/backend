@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux"
-import {addItem, getCart, incrementCartItemApi, decrementCartItemApi, createCartOrder} from "../service/cart.api"
+import {addItem, getCart, incrementCartItemApi, decrementCartItemApi, createCartOrder, verifyCartOrder} from "../service/cart.api"
 import { addItem as addItemToCart , setItems, incrementCartItem, decrementCartItem} from "../state/cart.slice"
 
 export const useCart = () => {
@@ -36,5 +36,12 @@ export const useCart = () => {
         return data.order
     }
 
-    return {handleAddItem, handleGetCart, handleIncrementCartItem,handleCreateCartOrder, handleDecrementCartItem}
+    async function handleVerifyCartOrder({razorpay_order_id, razorpay_payment_id, razorpay_signature}){
+        const data = await verifyCartOrder({razorpay_order_id, razorpay_payment_id, razorpay_signature})
+
+        return data.success
+    }
+
+
+    return {handleAddItem, handleVerifyCartOrder, handleGetCart, handleIncrementCartItem,handleCreateCartOrder, handleDecrementCartItem}
 }
