@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Link } from "react-router";
 import { useCart } from "../hook/useCart";
-import { setItems } from "../state/cart.slice";
 import { toast } from "../../../components/Toaster";
 import { useRazorpay } from "react-razorpay";
 import { useNavigate } from "react-router";
@@ -49,8 +48,7 @@ const getCurrentCartPrice = (item) => {
 };
 
 const Cart = () => {
-  const dispatch = useDispatch();
-  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder, handleVerifyCartOrder } =
+  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder, handleVerifyCartOrder, handleRemoveFromCart } =
     useCart();
   const cartItems = useSelector((state) => state.cart.items) || [];
 
@@ -111,14 +109,18 @@ const Cart = () => {
     }
   };
 
-  const handleConfirmRemove = (itemId) => {
+  const handleConfirmRemove = async (itemId, productId, variantId) => {
     setRemovingId(itemId);
     setConfirmRemoveId(null);
-    setTimeout(() => {
-      dispatch(setItems(cartItems.filter((item) => item._id !== itemId)));
-      setRemovingId(null);
+    try {
+      await handleRemoveFromCart({ productId, variantId });
       toast.info("Item removed from bag.");
-    }, 220);
+    } catch (err) {
+      setRemovingId(null);
+      toast.error(
+        err?.response?.data?.message || "Could not remove item from bag."
+      );
+    }
   };
 
   const toggleWishlist = (productId) => {
@@ -504,7 +506,14 @@ const Cart = () => {
                               <div className="inline-flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs">
                                 <button
                                   type="button"
-                                  onClick={() => handleConfirmRemove(item._id)}
+                                  onClick={() =>
+                                    handleConfirmRemove(
+                                      item._id,
+                                      product._id,
+                                      item.variant
+                                    )
+                                  }
+                                  disabled={isRemoving}
                                   className="font-semibold text-red-500 hover:text-red-400"
                                 >
                                   Confirm

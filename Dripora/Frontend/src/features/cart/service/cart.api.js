@@ -44,3 +44,8 @@ export const verifyCartOrder = async({razorpay_order_id, razorpay_payment_id, ra
 
     return response.data
 }
+
+export const removeFromCart = async({productId, variantId}) => {
+    const response = await cartApiInstance.delete(`/remove/${productId}/${variantId}`)
+    return response.data
+}

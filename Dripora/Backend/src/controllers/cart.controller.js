@@ -280,3 +280,45 @@ export const verifyOrderController = async (req, res) => {
     });
 
 }
+
+export const removeFromCart = async (req, res) => {
+    const { productId, variantId } = req.params;
+
+    const product = await productModel.findOne({
+        _id: productId,
+        "variants._id": variantId
+    })
+
+    if (!product) {
+        return res.status(404).json({
+            message: "Product or variant not found",
+            success: false
+        });
+    }
+
+    const cart = await cartModel.findOne({ user: req.user._id });
+
+    if (!cart) {
+        return res.status(404).json({
+            message: "Cart not found",
+            success: false
+        });
+    }
+
+    const itemIndex = cart.items.findIndex(item => item.product.toString() === productId && item.variant.toString() === variantId);
+
+    if (itemIndex === -1) {
+        return res.status(404).json({
+            message: "Item not found in cart",
+            success: false
+        });
+    }
+
+    cart.items.splice(itemIndex, 1);
+    await cart.save();
+
+    return res.status(200).json({
+        message: "Item removed from cart",
+        success: true
+    });
+}
