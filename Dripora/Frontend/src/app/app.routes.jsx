@@ -10,6 +10,7 @@ import SellerPRoductDetail from "../features/products/pages/SellerPRoductDetail"
 import Cart from "../features/cart/pages/Cart";
 import OrderSuccess from "../features/cart/pages/OrderSuccess";
 import { AppLayout } from "./AppLayout";
+import Wishlist from "../features/wishlist/pages/Wishlist";
 
 export const routes = createBrowserRouter([
     
@@ -39,6 +40,10 @@ export const routes = createBrowserRouter([
     {
         path:"/order-success",
         element:<OrderSuccess/>
+    },
+    {
+        path:"/wishlist",
+        element:<Wishlist/>
     },
     {
         path:"/seller",

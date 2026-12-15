@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useProduct } from "../hooks/useProduct";
 import { useCart } from "../../cart/hook/useCart";
 import { toast } from "../../../components/Toaster";
+import { useWishlist } from "../../wishlist/hooks/useWishlist";
 
 const CURRENCY_LOCALES = {
   INR: "en-IN",
@@ -28,6 +29,7 @@ const formatPrice = (price) => {
 };
 
 const ProductDetail = () => {
+  const {handleAddToWishlist, handleGetWishlist} = useWishlist()
   const { productId } = useParams();
   const navigate = useNavigate();
   const { handleGetProductById } = useProduct();
@@ -310,14 +312,28 @@ const ProductDetail = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setWishlisted((w) => {
-                        toast.info(
-                          !w ? "Saved to wishlist." : "Removed from wishlist."
-                        );
-                        return !w;
-                      });
-                    }}
+                 onClick={async () => {
+  try {
+    if (!product?._id || !selectedVariant?._id) {
+      toast.error("Please select a valid product variant.");
+      return;
+    }
+
+    await handleAddToWishlist({
+      productId: product._id,
+      variantId: selectedVariant._id,
+    });
+
+    setWishlisted(true);
+    toast.success("Saved to wishlist.");
+
+    await handleGetWishlist();
+  } catch (err) {
+    toast.error(
+      err?.response?.data?.message || "Could not update wishlist."
+    );
+  }
+                        }}
                     aria-label="Wishlist"
                     className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >

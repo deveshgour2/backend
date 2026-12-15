@@ -244,7 +244,8 @@ export const verifyOrderController = async (req, res) => {
 
     const payment = await paymentModel.findOne({
         "razorpay.orderId": razorpay_order_id,
-        status: "pending"
+        status: "pending",
+        user: req.user._id
     });
 
     if (!payment) {
@@ -273,6 +274,12 @@ export const verifyOrderController = async (req, res) => {
     payment.razorpay.paymentId = razorpay_payment_id;
     payment.razorpay.signature = razorpay_signature;
     await payment.save();
+
+    await cartModel.findOneAndUpdate(
+        { user: payment.user },
+        { $set: { items: [] } },
+        { new: true }
+    );
 
     return res.status(200).json({
         message: "Payment verified successfully",
