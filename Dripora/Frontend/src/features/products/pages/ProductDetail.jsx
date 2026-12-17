@@ -29,18 +29,18 @@ const formatPrice = (price) => {
 };
 
 const ProductDetail = () => {
-  const {handleAddToWishlist, handleGetWishlist} = useWishlist()
+  const { handleAddToWishlist, handleRemoveFromWishlist } = useWishlist();
   const { productId } = useParams();
   const navigate = useNavigate();
   const { handleGetProductById } = useProduct();
   const { handleAddItem } = useCart();
   const allProducts = useSelector((state) => state.product.products) || [];
+  const wishlistItems = useSelector((state) => state.wishlist?.wishlist) || [];
 
   const [product, setProduct] = useState(null);
   const [selectedAttributes, setSelectedAttributes] = useState({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [wishlisted, setWishlisted] = useState(false);
   const [adding, setAdding] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -134,6 +134,15 @@ const ProductDetail = () => {
       : product?.price;
   const hasMultipleImages = images.length > 1;
   const maxStock = selectedVariant?.stock;
+  const isWishlisted = wishlistItems.some((entry) => {
+    const p = entry?.product || entry;
+    return (
+      p?._id === product?._id &&
+      (!selectedVariant?._id ||
+        !entry?.variant ||
+        entry.variant === selectedVariant._id)
+    );
+  });
 
   const relatedProducts = useMemo(
     () => allProducts.filter((p) => p._id !== productId).slice(0, 4),
@@ -312,35 +321,39 @@ const ProductDetail = () => {
                   </p>
                   <button
                     type="button"
-                 onClick={async () => {
-  try {
-    if (!product?._id || !selectedVariant?._id) {
-      toast.error("Please select a valid product variant.");
-      return;
-    }
-
-    await handleAddToWishlist({
-      productId: product._id,
-      variantId: selectedVariant._id,
-    });
-
-    setWishlisted(true);
-    toast.success("Saved to wishlist.");
-
-    await handleGetWishlist();
-  } catch (err) {
-    toast.error(
-      err?.response?.data?.message || "Could not update wishlist."
-    );
-  }
-                        }}
+                    onClick={async () => {
+                      try {
+                        if (!product?._id || !selectedVariant?._id) {
+                          toast.error("Please select a valid product variant.");
+                          return;
+                        }
+                        if (isWishlisted) {
+                          await handleRemoveFromWishlist({
+                            productId: product._id,
+                            variantId: selectedVariant._id,
+                          });
+                          toast.info("Removed from wishlist.");
+                        } else {
+                          await handleAddToWishlist({
+                            productId: product._id,
+                            variantId: selectedVariant._id,
+                          });
+                          toast.success("Saved to wishlist.");
+                        }
+                      } catch (err) {
+                        toast.error(
+                          err?.response?.data?.message ||
+                            "Could not update wishlist."
+                        );
+                      }
+                    }}
                     aria-label="Wishlist"
                     className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       className="h-4 w-4"
-                      fill={wishlisted ? "var(--accent)" : "none"}
+                      fill={isWishlisted ? "var(--accent)" : "none"}
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                       strokeWidth={1.75}

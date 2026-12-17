@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 import { useCart } from "../hook/useCart";
+import { useWishlist } from "../../wishlist/hooks/useWishlist";
 import { toast } from "../../../components/Toaster";
 import { useRazorpay } from "react-razorpay";
 import { useNavigate } from "react-router";
@@ -50,14 +51,15 @@ const getCurrentCartPrice = (item) => {
 const Cart = () => {
   const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleCreateCartOrder, handleVerifyCartOrder, handleRemoveFromCart } =
     useCart();
+  const { handleAddToWishlist, handleRemoveFromWishlist } = useWishlist();
   const cartItems = useSelector((state) => state.cart.items) || [];
+  const wishlistItems = useSelector((state) => state.wishlist?.wishlist) || [];
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updatingKey, setUpdatingKey] = useState(null);
   const [confirmRemoveId, setConfirmRemoveId] = useState(null);
   const [removingId, setRemovingId] = useState(null);
-  const [wishlistIds, setWishlistIds] = useState({});
 
 
   const [promoInput, setPromoInput] = useState("");
@@ -123,12 +125,20 @@ const Cart = () => {
     }
   };
 
-  const toggleWishlist = (productId) => {
-    setWishlistIds((prev) => {
-      const next = !prev[productId];
-      toast.info(next ? "Saved to your wishlist." : "Removed from wishlist.");
-      return { ...prev, [productId]: next };
-    });
+  const toggleWishlist = async (productId, variantId, currentlyWishlisted) => {
+    try {
+      if (currentlyWishlisted) {
+        await handleRemoveFromWishlist({ productId, variantId });
+        toast.info("Removed from wishlist.");
+      } else {
+        await handleAddToWishlist({ productId, variantId });
+        toast.success("Saved to your wishlist.");
+      }
+    } catch (err) {
+      toast.error(
+        err?.response?.data?.message || "Could not update wishlist."
+      );
+    }
   };
 
   const handleApplyPromo = (e) => {
@@ -331,7 +341,15 @@ const Cart = () => {
                   matchedVariant?.attributes || {}
                 );
                 const maxStock = matchedVariant?.stock;
-                const isWishlisted = !!wishlistIds[product._id];
+                const isWishlisted = wishlistItems.some((entry) => {
+                  const p = entry?.product || entry;
+                  return (
+                    p?._id === product._id &&
+                    (!item.variant ||
+                      !entry?.variant ||
+                      entry.variant === item.variant)
+                  );
+                });
                 const isRemoving = removingId === item._id;
                 const isConfirming = confirmRemoveId === item._id;
 
@@ -474,7 +492,13 @@ const Cart = () => {
                             {/* Wishlist Button */}
                             <button
                               type="button"
-                              onClick={() => toggleWishlist(product._id)}
+                              onClick={() =>
+                                toggleWishlist(
+                                  product._id,
+                                  item.variant,
+                                  isWishlisted
+                                )
+                              }
                               aria-label="Save to wishlist"
                               className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors ${
                                 isWishlisted

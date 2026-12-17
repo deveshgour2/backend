@@ -8,6 +8,7 @@ export const useWishlist = () => {
 
     const handleAddToWishlist = async ({ productId, variantId }) => {
         const data = await addToWishlist({ productId, variantId });
+        await handleGetWishlist();
         return data;
     };
 
