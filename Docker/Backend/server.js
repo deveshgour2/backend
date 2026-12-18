@@ -1,25 +1,7 @@
-import express from "express";
+import app from "./src/app.js";
 
-const app = express()
-const PORT = 7000
+const PORT = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
-    res.status(200).send("Hello World")
-})
-
-app.get("/data", (req, res) => {
-    res.status(200).json({
-        data: "This is a data endpoint"
-    })
-})
-
-app.get("/api/health", (req, res) => {
-    res.status(200).json({
-        status:"ok",
-        timestamp: new Date()
-    })
-})
-
-app.listen(PORT || 3000, () => {
-    console.log(`Server is running on port ${PORT || 3000}`)
-})
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
