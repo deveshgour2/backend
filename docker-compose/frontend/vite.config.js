@@ -10,6 +10,7 @@ export default defineConfig({
       usePolling: true,
     },
     proxy:{
+      host:'0.0.0.0',
       '/api': {
         target: 'http://backend:3000',
         changeOrigin: true,
