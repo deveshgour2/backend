@@ -21,7 +21,7 @@ app.use('/api/auth', authRouter)
 app.use('/api/chats', chatRouter)
 
 
-app.use('*', (req, res) => {
+app.use('*name', (req, res) => {
     res.sendFile( __dirname , '..','/public/index.html')
 })
 
