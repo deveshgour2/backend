@@ -11,7 +11,7 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(morgan("dev"))
 app.use(cors({
-    origin:["https://prompto-5775.onrender.com", "http://localhost:5173"],
+    origin: "https://prompto-5775.onrender.com",
     credentials:true,
     methods:["get", "post", "put", "DELETE"],
 }))
