@@ -1,7 +1,7 @@
 import axios from "axios"
 
 const api = axios.create({
-    baseURL:"",
+    baseURL:"https://prompto-5775.onrender.com",
     withCredentials:true,
 })
 
