@@ -1,33 +1,21 @@
-import nodemailer from "nodemailer"
+import { Resend } from "resend";
 
-export const transporter = nodemailer.createTransport({
-    host: "smtp.resend.com",
-    port: 465,
-    secure: true,
-    auth: {
-        user: "resend",
-        pass: process.env.RESEND_API_KEY
-    }
-});
-
-transporter.verify()
-    .then(() => {
-        console.log("email transporter is ready to send email")
-    })
-    .catch((err) => {
-        console.error("email transporter verification failed", err)
-    })
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendEmail({ to, subject, html, text }) {
-    const mailOptions = {
-        from: process.env.GOOGLE_USER || process.env.EMAIL_USER,
-        to,
+    const { data, error } = await resend.emails.send({
+        from: "PromptO <onboarding@resend.dev>",
+        to: [to],
         subject,
         html,
         text
+    });
+
+    if (error) {
+        console.error("Email sending failed:", error);
+        throw new Error(error.message);
     }
 
-    const details = await transporter.sendMail(mailOptions)
-    console.log("Email sent: ", details)
-    return details
+    console.log("Email sent:", data.id);
+    return data;
 }
