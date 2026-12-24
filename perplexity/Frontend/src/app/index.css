@@ -7,3 +7,31 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-progress-shrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-progress {
+  animation: toast-progress-shrink linear forwards;
+}

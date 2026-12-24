@@ -1,17 +1,22 @@
 import { RouterProvider } from 'react-router'
 import router from './app.routes'
-import {useAuth} from '../features/auth/hooks/useAuth'
+import { useAuth } from '../features/auth/hooks/useAuth'
 import { useEffect } from 'react'
-
+import Toaster from '../shared/components/Toaster'
 
 const App = () => {
-  const auth = useAuth()
+  const { handleGetMe } = useAuth()
 
   useEffect(() => {
-    auth.handleGetMe()
+    handleGetMe()
   }, [])
 
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Toaster />
+    </>
+  )
 }
 
 export default App

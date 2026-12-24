@@ -2,6 +2,7 @@ import { initializeSocketConnection } from "../service/chat.socket";
 import { sendMessage, getChats, getMessages, deleteChat } from "../service/chat.api";
 import { useDispatch, useSelector } from "react-redux";
 import { setChats, setCurrentChatId, setError, setLoading } from "../chat.slice";
+import { extractApiErrorMessage, toast } from "../../../shared/utils/toast";
 
 export const useChat = () => {
 
@@ -11,11 +12,16 @@ export const useChat = () => {
     async function handleSendMessage({ message, chatId }) {
         const trimmedMessage = message.trim()
         if (!trimmedMessage) {
+            toast.warning("Please enter a message before sending.", {
+                title: "Empty Message",
+                code: "400",
+            })
             return
         }
 
         try {
             dispatch(setLoading(true))
+            dispatch(setError(null))
             const data = await sendMessage({ message: trimmedMessage, chatId })
             const { chat, aiMessage } = data
             dispatch(setChats({
@@ -32,7 +38,9 @@ export const useChat = () => {
             dispatch(setCurrentChatId(chat._id))
             return data
         } catch (error) {
-            dispatch(setError(error.response?.data?.message || "Unable to send message"))
+            const messageText = extractApiErrorMessage(error, "Unable to send message")
+            dispatch(setError(messageText))
+            toast.fromApiError(error, "Unable to send message")
             throw error
         } finally {
             dispatch(setLoading(false))
@@ -42,14 +50,16 @@ export const useChat = () => {
     async function handleGetChats() {
         try {
             const data = await getChats()
-            const chats = data.chats.reduce((result, chat) => ({
+            const nextChats = data.chats.reduce((result, chat) => ({
                 ...result,
                 [chat._id]: { ...chat, messages: [] }
             }), {})
-            dispatch(setChats(chats))
-            return chats
+            dispatch(setChats(nextChats))
+            return nextChats
         } catch (error) {
-            dispatch(setError(error.response?.data?.message || "Unable to load conversations"))
+            const messageText = extractApiErrorMessage(error, "Unable to load conversations")
+            dispatch(setError(messageText))
+            toast.fromApiError(error, "Unable to load conversations")
             throw error
         }
     }
@@ -63,19 +73,26 @@ export const useChat = () => {
             }))
             return data.messages
         } catch (error) {
-            dispatch(setError(error.response?.data?.message || "Unable to load messages"))
+            const messageText = extractApiErrorMessage(error, "Unable to load messages")
+            dispatch(setError(messageText))
+            toast.fromApiError(error, "Unable to load messages")
             throw error
         }
     }
 
     async function handleDeleteChat(chatId) {
         try {
-            await deleteChat(chatId)
+            const data = await deleteChat(chatId)
             const nextChats = { ...chats }
             delete nextChats[chatId]
             dispatch(setChats(nextChats))
+            toast.fromStatus(200, data?.message || "Chat deleted successfully", {
+                title: "Deleted",
+            })
         } catch (error) {
-            dispatch(setError(error.response?.data?.message || "Unable to delete conversation"))
+            const messageText = extractApiErrorMessage(error, "Unable to delete conversation")
+            dispatch(setError(messageText))
+            toast.fromApiError(error, "Unable to delete conversation")
             throw error
         }
     }
