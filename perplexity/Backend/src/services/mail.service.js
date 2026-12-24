@@ -1,5 +1,8 @@
 import { Resend } from "resend";
 
+console.log("MAIL SERVICE: RESEND VERSION LOADED");
+console.log("RESEND API KEY PRESENT:", Boolean(process.env.RESEND_API_KEY));
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendEmail({ to, subject, html, text }) {
