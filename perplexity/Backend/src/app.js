@@ -11,7 +11,7 @@ app.use(cookieParser())
 app.use(express.json())
 app.use(morgan("dev"))
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:["https://prompto-5775.onrender.com", "http://localhost:5173"],
     credentials:true,
     methods:["get", "post", "put", "DELETE"],
 }))
@@ -20,8 +20,9 @@ app.use(express.static("./public"))
 app.use('/api/auth', authRouter)
 app.use('/api/chats', chatRouter)
 
-app.use('*name', (req, res) => {
-    res.sendFile(__dirname , '..','/public/index.html')
+
+app.use('*', (req, res) => {
+    res.sendFile( __dirname , '..','/public/index.html')
 })
 
 export default app
