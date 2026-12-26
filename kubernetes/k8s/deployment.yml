@@ -3,20 +3,20 @@ kind: Deployment
 metadata:
   name: express-deployment
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
-      app: express
+      app: main-server
   template:
     metadata:
       labels:
-        app: express
+        app: main-server
     spec:
       containers:
-      - name: express-container
-        image: cohort_express:latest
+      - name: main-server
+        image: express_cohort
         imagePullPolicy: Always
-        ports: 
+        ports:
         - containerPort: 3000
         resources:
           limits:
